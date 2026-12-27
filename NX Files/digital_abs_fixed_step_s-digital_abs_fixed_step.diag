@@ -1,0 +1,74 @@
+
+*** 16:03:41 *** 
+Starting Nastran Exporter
+
+*** 16:03:41 *** 
+Writing file C:\455-Project\digital_abs_fixed_step_s-digital_abs_fixed_step.dat
+
+*** 16:03:41 *** 
+Writing NX NASTRAN 11.0.2 compatible deck
+
+*** 16:03:41 *** 
+Writing Nastran System section
+
+*** 16:03:41 *** 
+Writing File Management section
+
+*** 16:03:41 *** 
+Writing Executive Control section
+
+*** 16:03:41 *** 
+Writing Case Control section
+
+*** 16:03:41 *** 
+Writing Bulk Data section
+
+*** 16:03:41 *** 
+INFORMATION : Parameter POST value will be taken from the Solution Parameters 
+              modeling object
+ 
+*** 16:03:41 *** 
+Writing Nodes
+
+*** 16:03:41 *** 
+Writing Elements
+
+*** 16:03:41 *** 
+Writing Physical Properties
+
+*** 16:03:41 *** 
+Writing Materials
+
+*** 16:03:41 *** 
+Writing Degree-of-Freedom Sets
+
+*** 16:03:41 *** 
+Writing Loads and Constraints
+
+*** 16:03:41 *** 
+Writing Coordinate Systems
+
+*** 16:03:41 *** 
+Summary of Bulk Data cards written
+
++----------+----------+
+|   NAME   |  NUMBER  |
++----------+----------+
+| CHBDYG   | 16       |
+| CHEXA    | 704      |
+| CONV     | 16       |
+| GRID     | 1125     |
+| MAT4     | 3        |
+| PARAM    | 5        |
+| PCONV    | 1        |
+| PSOLID   | 2        |
+| SPC      | 1        |
+| SPOINT   | 1        |
+| TEMP     | 525      |
+| TEMPD    | 1        |
+| TSTEPNL  | 1        |
++----------+----------+
+
+*** 16:03:41 *** 
+Nastran Deck Successfully Written
+

@@ -1,0 +1,107 @@
+NX Nastran V11.2 (Intel64 Family 6 Model 140 Stepping 1 Windows 8  ) Control File:
+-------------------------------------------------------------------
+Nastran BUFFSIZE=32769 $(c:/program files/siemens/nx 11.0/nxnastran/conf/nast11.rcf[1])
+Nastran BUFFPOOL=20.0X $(c:/program files/siemens/nx 11.0/nxnastran/conf/nast11.rcf[4])
+Nastran DIAGA=128 DIAGB=0 $(c:/program files/siemens/nx 11.0/nxnastran/conf/nast11.rcf[8])
+Nastran SYSTEM(442)=2 $(command line[5])
+Nastran REAL=2117992448 $(Memory limit for MPI and other specialized modules)
+JID='C:\455-Project\digital_abs_fixed_step_s-digital_abs_fixed_step.dat'
+OUT='./digital_abs_fixed_step_s-digital_abs_fixed_step'
+MEM=953803776
+MACH='Intel64 Family 6 Model 140 Stepping 1'
+OPER='Windows 8'
+OSV=' '
+MODEL='11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz (DESKTOP-LRKUFVB)'
+CONFIG=8666
+NPROC=4
+symbol=DELDIR='c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/nast/del' $(program default)
+symbol=DEMODIR='c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/nast/demo' $(program default)
+symbol=SSSALTERDIR='c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/nast/misc/sssalter' $(program default)
+symbol=TPLDIR='c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/nast/tpl' $(program default)
+SDIR='c:/users/necat/appdata/local/temp/digital_abs_fixed_step_s-digital_abs_fixed_step.T36380_41'
+DBS='c:/users/necat/appdata/local/temp/digital_abs_fixed_step_s-digital_abs_fixed_step.T36380_41'
+SCR=yes
+SMEM=20.0X
+NEWDEL='c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl/SSS'
+DEL='NXNDEF'
+AUTH='28000@license.cc.metu.edu.tr'
+AUTHQUE=0
+MSGCAT='c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl/analysis.msg'
+MSGDEST='f06'
+PROG=bundle
+UMATLIB='libnxumat.dll'
+-------------------------------------------------------------------
+NXN_ISHELLPATH=C:\Program Files\Siemens\NX 11.0\nxnastran\bin
+NXN_JIDPATH=
+PATH=c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl;c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl/sysnoise;c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl/sml;c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl/impi/bin;c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl/monitor;C:\Program Files\Siemens\NX 11.0\nxbin;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\8.1\Windows Performance Toolkit\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\110\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\120\Tools\Binn\;C:\Program Files\Microsoft SQL Server\120\Tools\Binn\;C:\Program Files\Microsoft SQL Server\120\DTS\Binn\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\PuTTY\;C:\Program Files\MATLAB\R2024b\bin;C:\WINDOWS\system32\config\systemprofile\AppData\Local\Muse Hub\lib;C:\Users\necat\AppData\Local\Programs\Python\Python311\Scripts\;C:\Users\necat\AppData\Local\Programs\Python\Python311\;C:\Users\necat\AppData\Local\Microsoft\WindowsApps;C:\Users\necat\AppData\Local\Programs\Python\Python39\Scripts;C:\Users\necat\.dotnet\tools;C:\Users\necat\AppData\Local\Muse Hub\lib;C:\ProgramData\necat\GitHubDesktop\bin;C:\Users\necat\AppData\Local\GitHubDesktop\bin;C:\Users\necat\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin;
+Command Line: digital_abs_fixed_step_s-digital_abs_fixed_step.dat prog=bundle old=no scratch=yes sys442=2
+Current Dir: C:\455-Project
+Executable:  c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl/analysis.exe
+NXN_MSG:     stderr
+FPE:         no
+-------------------------------------------------------------------
+Current resource limits:
+ Physical memory:                    16171 MB
+ Physical memory available:           4825 MB
+ Paging file size:                   37875 MB
+ Paging file size available:          7585 MB
+ Virtual memory:                 134217727 MB
+ Virtual memory available:       134213567 MB
+-------------------------------------------------------------------
+System configuration:
+ Hostname:         DESKTOP-LRKUFVB
+ Architecture:     em64tnt
+ Platform:         Intel64 Family 6 Model 140 Stepping 1 Windows 8  
+ Model:            11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz
+ Clock freq.:      3302 MHz
+ Number of CPUs:   4
+ Executable:       standard
+ Raw model ID:     8666
+ Config number:    8666
+ Physical memory:  16171 MB
+ Virtual memory:   37875 MB
+ Numeric format:   64-bit little-endian IEEE.
+ Bytes per word:   8
+ Disk block size:  512 bytes (64 words)
+ Remote shell cmd: "c:/program files/siemens/nx 11.0/nxnastran/nxn11p02/em64tntl/edsrmtcmd.exe" (Windows, UNIX)
+-------------------------------------------------------------------
+NX Nastran started  Sun Dec 27 16:03:41 TSS 2026
+ 16:03:41  Beginning Analysis
+
+ 16:03:41  NX NASTRAN Authorization Information - System Attributes
+ 16:03:41  --------------------------------------------------------
+ 16:03:41  Model: 11th Gen Intel(R) Core(TM) i7-11
+ 16:03:41  Machine: Intel64 Family 6 Model 140 Stepp
+ 16:03:41  OS: Windows 8
+ 16:03:41  Version:
+ 16:03:41  License File(s): 28000@license.cc.metu.edu.tr
+
+
+ 16:03:54  NX NASTRAN Licensing Information
+ 16:03:54  -------------------------------
+ 16:03:54  Sold To ID:            10036415 - ORTADOGU TEKNIK UNIV
+ 16:03:54  Webkey Access Code:    NY7MRIZV9J
+ 16:03:54  License File Issuer:   SIEMENS
+
+
+ 16:03:54  NX NASTRAN Authorization Information - Checkout Successful
+ 16:03:54  ----------------------------------------------------------
+ 16:03:54  License for module NX Nastran Basic - NX Desktop (Bundle)  checked out successfully
+
+Starting viewer with UGII_MONITOR_DIR set to 'C:\Program Files\Siemens\NX 11.0\nxcae_extras\tmg\exe'
+Starting monitor viewer at C:\Program Files\Siemens\NX 11.0\nxcae_extras\tmg\exe/xcsmon_viewer.exe
+Loading Shared Library C:\Program Files\Siemens\NX 11.0\nxcae_extras\tmg\exe\mayamoncomm.dll
+ 16:03:56  Analysis started.
+ 16:03:56  Geometry access/verification to CAD part initiated (if needed).
+ 16:03:56  Geometry access/verification to CAD part successfully completed (if needed).
+ 16:03:56  Finite element model generation started.
+ 16:03:56  Finite element model generated 1126 degrees of freedom.
+ 16:03:56  Finite element model generation successfully completed.
+ 16:03:56  Application of Loads and Boundary Conditions to the finite element model started.
+ 16:03:56  Application of Loads and Boundary Conditions to the finite element model successfully completed.
+ 16:03:59  NSEXIT: EXIT(0)
+ 16:03:59  Analysis complete  0
+Real:       17.699 seconds ( 0:00:17.699)
+User:        4.859 seconds ( 0:00:04.859)
+Sys:         0.562 seconds ( 0:00:00.562)
+NX Nastran finished Sun Dec 27 16:03:59 TSS 2026

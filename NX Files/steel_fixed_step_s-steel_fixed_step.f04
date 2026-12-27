@@ -1,0 +1,580 @@
+1
+ MACHINE                        MODEL                 OPERATING SYSTEM       NX Nastran         BUILD DATE         RUN DATE
+ Intel64 Family 6 Mod           11th Gen Intel(R) Co  Windows 8              VERSION  11.0.2    MAY  8, 2017       DEC 27, 2026
+
+ 
+                               ===      N X  N a s t r a n            E X E C U T I O N   S U M M A R Y    ===
+
+ Day_Time  Elapsed     I/O_Mb      Del_Mb     CPU_Sec    Del_CPU    Subroutine
+ 
+ 15:55:03     0:00        0.0         0.0         0.0        0.0    SEMTRN   BGN
+ 15:55:03     0:00        0.0         0.0         0.0        0.0    SEMTRN   END
+ 15:55:03     0:00        0.0         0.0         0.0        0.0    DBINIT   BGN
+      ** CURRENT PROJECT ID = ' "BLANK" '  ** CURRENT VERSION ID =          1
+
+     S U M M A R Y   O F   F I L E   A S S I G N M E N T   F O R   T H E   P R I M A R Y   D A T A B A S E     ( DBSNO   1, NXN11.2 )
+
+    ASSIGNED PHYSICAL FILE NAME (/ORIGINAL)      LOGICAL NAME     DBSET        STATUS    BUFFSIZE     CLUSTER SIZE      TIME STAMP
+    ---------------------------------------      ------------     -----        ------    --------     ------------     ------------
+    ...p_s-steel_fixed_step.T19696_48.MASTER     MASTER           MASTER       NEW          32769           1          261227155503
+    ...ep_s-steel_fixed_step.T19696_48.DBALL     DBALL            DBALL        NEW          32769           1          261227155504
+    ...p_s-steel_fixed_step.T19696_48.OBJSCR     OBJSCR           OBJSCR       NEW           8193           1          261227155505
+               **** MEM FILE ****                * N/A *          SCRATCH 
+    ..._s-steel_fixed_step.T19696_48.SCRATCH     SCRATCH          SCRATCH      NEW          32769           1          261227155506
+    ...p_s-steel_fixed_step.T19696_48.SCR300     SCR300           SCRATCH      NEW          32769           1          261227155507
+ 15:55:03     0:00        7.0         7.0         0.0        0.0    DBINIT   END
+ 15:55:03     0:00        7.0         0.0         0.0        0.0    XCSA     BGN
+
+     S U M M A R Y   O F   F I L E   A S S I G N M E N T   F O R   T H E   D E L I V E R Y   D A T A B A S E   ( DBSNO   2, NXN11.2 )
+
+    ASSIGNED PHYSICAL FILE NAME (/ORIGINAL)      LOGICAL NAME     DBSET        STATUS    BUFFSIZE     CLUSTER SIZE      TIME STAMP
+    ---------------------------------------      ------------     -----        ------    --------     ------------     ------------
+    c:/.../nxn11p02/em64tntl/SSS.MASTERA         MASTERA          MASTER       OLD           8193           1          170411165410
+   /./sss.MASTERA                           
+    c:/program files/.../em64tntl/SSS.MSCOBJ     MSCOBJ           MSCOBJ       OLD           8193           1          170411165415
+   /./sss.MSCOBJ                            
+    c:/program files/.../em64tntl/SSS.MSCSOU     MSCSOU           MSCSOU       OLD           8193           1          170411165416
+   /./sss.MSCSOU                            
+ 15:55:03     0:00      263.0       256.0         0.0        0.0    XCSA     END
+ 15:55:03     0:00      263.0         0.0         0.0        0.0    CGPI     BGN
+ 15:55:03     0:00      263.0         0.0         0.0        0.0    CGPI     END
+ 15:55:03     0:00      263.0         0.0         0.0        0.0    LINKER   BGN
+ 15:55:03     0:00      424.0       161.0         0.1        0.0    LINKER   END
+
+                    S U M M A R Y   O F   P H Y S I C A L   F I L E   I N F O R M A T I O N
+
+    ASSIGNED PHYSICAL FILE NAME                                   RECL (BYTES)  MODE  FLAGS  WSIZE  (WNUM)
+    ------------------------------------------------------------  ------------  ----  -----  -------------
+    c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.SCRATCH        262144   R/W           N/A        
+    c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.OBJSCR          65536   R/W           N/A        
+    c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.MASTER         262144   R/W           N/A        
+    c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.DBALL          262144   R/W           N/A        
+    c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.SCR300         262144   R/W           N/A        
+    c:/program files/siemens/.../nxn11p02/em64tntl/SSS.MASTERA           65536   R/O           N/A        
+    c:/program files/siemens/.../nxn11p02/em64tntl/SSS.MSCOBJ            65536   R/O           N/A        
+
+    FLAG VALUES ARE --
+      B   BUFFERED I/O USED TO PROCESS FILE
+      M   FILE MAPPING USED TO PROCESS FILE
+      R   FILE BEING ACCESSED IN 'RAW' MODE
+ 
+    ASSIGNED PHYSICAL FILE NAME                                   LOGICAL   UNIT  STATUS   ACCESS   RECL  FORM    FLAGS
+    ------------------------------------------------------------  --------  ----  -------  ------  -----  ------  -----
+    ./steel_fixed_step_s-steel_fixed_step.f04                     LOGFL        4  OLD      SEQ      N/A   FMTD         
+    ./steel_fixed_step_s-steel_fixed_step.f06                     PRINT        6  OLD      SEQ      N/A   FMTD         
+    ./steel_fixed_step_s-steel_fixed_step.plt                     PLOT        14  OLD      SEQ      N/A   UNFMTD       
+    ./steel_fixed_step_s-steel_fixed_step.op2                     OP2         12  OLD      SEQ      N/A   UNFMTD       
+    c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.f18      OUTPUT2     18  UNKNOWN  SEQ      N/A   UNFMTD       
+    c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.f19      INPUTT4     19  OLD      SEQ      N/A   UNFMTD    R  
+    ./steel_fixed_step_s-steel_fixed_step.f56                     F56         56  UNKNOWN  SEQ      N/A   FMTD         
+    ./steel_fixed_step_s-steel_fixed_step.pch                     PUNCH        7  OLD      SEQ      N/A   FMTD         
+    ./steel_fixed_step_s-steel_fixed_step.xdb                     DBC         40  UNKNOWN  DIRECT   1024  UNFMTD       
+    ./steel_fixed_step_s-steel_fixed_step.asm                     ASSEM       16  OLD      SEQ      N/A   FMTD         
+
+    FLAG VALUES ARE --
+      A   FILE HAS BEEN DEFINED BY AN 'ASSIGN' STATEMENT
+      D   FILE IS TO BE DELETED BEFORE RUN, IF IT EXISTS
+      R   FILE IS READ-ONLY
+      T   FILE IS TEMPORARY AND WILL BE DELETED AT END OF RUN
+
+    ** PHYSICAL FILES LARGER THAN 2GB ARE SUPPORTED ON THIS PLATFORM
+ 
+0    ** MASTER DIRECTORIES ARE LOADED IN MEMORY.
+        USER OPENCORE (HICORE)         =   571887532  WORDS
+        EXECUTIVE SYSTEM WORK AREA     =      316925  WORDS
+        MASTER(RAM)                    =       77200  WORDS
+        SCRATCH(MEM) AREA              =   190781118  WORDS (    5822 BUFFERS)
+        BUFFER POOL AREA (GINO/EXEC)   =   190741001  WORDS (    5819 BUFFERS)
+
+        TOTAL NX NASTRAN MEMORY LIMIT  =   953803776  WORDS
+
+
+ Day_Time  Elapsed     I/O_Mb      Del_Mb     CPU_Sec    Del_CPU    SubDMAP Line (S)SubDMAP/Module
+ 
+ 15:55:03     0:00      426.0         2.0         0.1        0.0    XSEMDR   BGN
+ 15:55:03     0:00      426.0         0.0         0.1        0.0    NLTCSH  2    (S)NLTRAN  BEGN    
+ 15:55:03     0:00      428.0         2.0         0.1        0.0    NLTRAN  27   (S)SUPER1  BEGN    
+ 15:55:03     0:00      428.0         0.0         0.1        0.0    SUPER1  25   (S)IFPL    BEGN    
+ 15:55:03     0:00      428.0         0.0         0.1        0.0    IFPL    38      IFP1    BEGN    
+ 15:55:03     0:00      428.0         0.0         0.1        0.0    IFPL    133     XSORT   BEGN    
+ 15:55:03     0:00      428.0         0.0         0.1        0.0    IFPL    160     COPY    BEGN    
+ 15:55:03     0:00      428.0         0.0         0.1        0.0    IFPL    182     FORTIO  BEGN    
+ 15:55:03     0:00      428.0         0.0         0.1        0.0    IFPL    216  (S)IFPS    BEGN    
+ 15:55:03     0:00      428.0         0.0         0.1        0.0    IFPS    30      IFP     BEGN    
+ 15:55:03     0:00      428.0         0.0         0.1        0.0    IFP     
+ *       COUNT:ENTRY          COUNT:ENTRY          COUNT:ENTRY          COUNT:ENTRY          COUNT:ENTRY          COUNT:ENTRY     *
+ *          16:CHBDYG           704:CHEXA             16:CONV            1125:GRID               3:MAT4               5:PARAM     *
+ *           1:PCONV              2:PSOLID             1:SPC                1:SPOINT           525:TEMP               1:TEMPD     *
+ *           1:TSTEPNL 
+ *    PARAM:  OIBULK    OMACHPR   POST      POSTEXT   UNITSYS                                                                     *
+ 15:55:03     0:00      429.0         1.0         0.1        0.0    IFPS    32   (S)TESTBIT BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    34   (S)TESTBIT BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    36   (S)TESTBIT BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    59   (S)TESTBIT BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    61   (S)TESTBIT BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    63   (S)TESTBIT BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    65   (S)TESTBIT BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    72      CHKPNL  BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    73      DMIIN   BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    84      DTIIN   BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    181     MODGM2  BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    193     MODGM2B BEGN    
+ 15:55:03     0:00      429.0         0.0         0.1        0.0    IFPS    202     PVT     BEGN    
+ 15:55:03     0:00      435.0         6.0         0.1        0.0    IFPS    347     GP7     BEGN    
+ 15:55:03     0:00      435.0         0.0         0.1        0.0    IFPL    221     SEPR1   BEGN    
+ 15:55:03     0:00      435.0         0.0         0.1        0.0    IFPL    222     DBDELETEBEGN    
+ 15:55:03     0:00      436.0         1.0         0.1        0.0    IFPL    237     PROJVER BEGN    
+ 15:55:03     0:00      437.0         1.0         0.1        0.0    IFPL    242     PVT     BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    IFPL    276  (S)IFPS1   BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    IFPS1   15      DTIIN   BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    IFPS1   47      PLTSET  BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    IFPS1   50      MSGHAN  BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    IFPS1   51      MSGHAN  BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    IFPS1   52      GP0     BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    IFPS1   58      MSGHAN  BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    IFPL    278  (S)TESTBIT BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    SUPER1  115  (S)PHASE0  BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    PHASE0  79   (S)TESTBIT BEGN    
+ 15:55:03     0:00      437.0         0.0         0.1        0.0    PHASE0  80   (S)TESTBIT BEGN    
+ 15:55:03     0:00      438.0         1.0         0.1        0.0    PHASE0  98      PVT     BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  99      COPY    BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  106     PROJVER BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  109     DTIIN   BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  153     OUTPUT2 BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  164     OUTPUT2 BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  170     OUTPUT2 BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  188     OUTPUT2 BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  193  (S)TESTBIT BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  194  (S)TESTBIT BEGN    
+ 15:55:03     0:00      438.0         0.0         0.1        0.0    PHASE0  195  (S)TESTBIT BEGN    
+ 15:55:03     0:00      441.0         3.0         0.1        0.0    PHASE0  306     SEP1X   BEGN    
+ 15:55:03     0:00      442.0         1.0         0.1        0.0    PHASE0  319     GP1LM   BEGN    
+ 15:55:03     0:00      442.0         0.0         0.1        0.0    PHASE0  324     GP1     BEGN    
+ 15:55:03     0:00      444.0         2.0         0.1        0.0    PHASE0  330     GP2     BEGN    
+ 15:55:03     0:00      445.0         1.0         0.1        0.0    PHASE0  418     TA1     BEGN    
+ 15:55:03     0:00      445.0         0.0         0.1        0.0    PHASE0  423     TASNP2  BEGN    
+ 15:55:03     0:00      445.0         0.0         0.1        0.0    PHASE0  428     SEP1    BEGN    
+ 15:55:03     0:00      447.0         2.0         0.1        0.0    PHASE0  505     TABPRT  BEGN    
+ 15:55:03     0:00      447.0         0.0         0.1        0.0    PHASE0  506     SEP3    BEGN    
+ 15:55:03     0:00      448.0         1.0         0.1        0.0    PHASE0  720     PVT     BEGN    
+ 15:55:03     0:00      469.0        21.0         0.1        0.0    PHASE0  1499 (S)SETQ    BEGN    
+ 15:55:03     0:00      476.0         7.0         0.1        0.0    PHASE0  1642    GP2     BEGN    
+ 15:55:03     0:00      478.0         2.0         0.1        0.0    PHASE0  1664    GPJAC   BEGN    
+ 15:55:03     0:00      478.0         0.0         0.1        0.0    PHASE0  1752    GP3     BEGN    
+ 15:55:03     0:00      481.0         3.0         0.1        0.0    PHASE0  1755    LCGEN   BEGN    
+ 15:55:03     0:00      483.0         2.0         0.1        0.0    PHASE0  1764    VECPLOT BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      VECPLOT 1764 SCR 301        1126          6  2 1         3 4.62552E-01       3     1       2245          5          6         1 *8**
+      VECPLOT 1764 DRG            1126          6  2 1         3 4.62600E-01       3     1       2245          5          6         1 *8**
+ 15:55:03     0:00      485.0         2.0         0.1        0.0    PHASE0  1799    BCDR    BEGN    
+ 15:55:03     0:00      485.0         0.0         0.1        0.0    PHASE0  1800    CASE    BEGN    
+ 15:55:03     0:00      485.0         0.0         0.1        0.0    PHASE0  1801    PVT     BEGN    
+ 15:55:03     0:00      486.0         1.0         0.1        0.0    PHASE0  1866    GP4     BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      GP4     1866 YG1               1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+ 15:55:03     0:00      487.0         1.0         0.1        0.0    PHASE0  1876    MATMOD  BEGN    
+ 15:55:03     0:00      487.0         0.0         0.1        0.0    PHASE0  1955    DPD     BEGN    
+ 15:55:03     0:00      487.0         0.0         0.1        0.0    PHASE0  2008    COPY    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      COPY    2008 YG2               1       1126  2 1         1 9.00000E-04       3     1          1          1          1         0 *8**
+ 15:55:03     0:00      487.0         0.0         0.1        0.0    PHASE0  2056    COPY    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      COPY    2056 YG                1       1126  2 1         1 9.00000E-04       3     1          1          1          1         0 *8**
+ 15:55:03     0:00      489.0         2.0         0.1        0.0    PHASE0  2060    BCDR    BEGN    
+ 15:55:03     0:00      489.0         0.0         0.1        0.0    PHASE0  2127 (S)SELA1   BEGN    
+ 15:55:03     0:00      489.0         0.0         0.1        0.0    PHASE0  2129    UPARTN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      UPARTN  2129 SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+ 15:55:03     0:00      490.0         1.0         0.1        0.0    PHASE0  2212 (S)OUT2GEOMBEGN    
+ 15:55:03     0:00      490.0         0.0         0.1        0.0    OUT2GEOM74      OUTPUT2 BEGN    
+ 15:55:03     0:00      491.0         1.0         0.1        0.0    OUT2GEOM75      OUTPUT2 BEGN    
+ 15:55:03     0:00      491.0         0.0         0.1        0.0    OUT2GEOM76      OUTPUT2 BEGN    
+ 15:55:03     0:00      492.0         1.0         0.1        0.0    OUT2GEOM77      OUTPUT2 BEGN    
+ 15:55:03     0:00      492.0         0.0         0.1        0.0    OUT2GEOM78      OUTPUT2 BEGN    
+ 15:55:03     0:00      492.0         0.0         0.1        0.0    OUT2GEOM79      OUTPUT2 BEGN    
+ 15:55:03     0:00      492.0         0.0         0.1        0.0    PHASE0  2221    OUTPUT2 BEGN    
+ 15:55:03     0:00      492.0         0.0         0.1        0.0    PHASE0  2302    OUTPUT2 BEGN    
+ 15:55:03     0:00      492.0         0.0         0.1        0.0    SUPER1  130  (S)SETQ    BEGN    
+ 15:55:03     0:00      492.0         0.0         0.1        0.0    SUPER1  145  (S)PHASE1DRBEGN    
+ 15:55:03     0:00      492.0         0.0         0.1        0.0    PHASE1DR64      MATINIT BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MATINIT 64   CNELMP            1          3  2 1         0 0.00000E+00       3     0          1          0          0         1 *8**
+ 15:55:03     0:00      493.0         1.0         0.1        0.0    PHASE1DR169     PVT     BEGN    
+ 15:55:03     0:00      493.0         0.0         0.1        0.0    PHASE1DR170  (S)SETQ    BEGN    
+ 15:55:03     0:00      493.0         0.0         0.1        0.0    PHASE1DR280  (S)DBSETOFFBEGN    
+ 15:55:03     0:00      493.0         0.0         0.1        0.0    PHASE1DR286  (S)PHASE1A BEGN    
+ 15:55:03     0:00      493.0         0.0         0.1        0.0    PHASE1A 54   (S)TESTBIT BEGN    
+ 15:55:03     0:00      493.0         0.0         0.1        0.0    PHASE1A 56   (S)TESTBIT BEGN    
+ 15:55:03     0:00      493.0         0.0         0.1        0.0    PHASE1A 60      TA1     BEGN    
+ 15:55:03     0:00      496.0         3.0         0.1        0.0    PHASE1A 159     MSGHAN  BEGN    
+ 15:55:03     0:00      496.0         0.0         0.1        0.0    PHASE1A 166  (S)SEMG    BEGN    
+ 15:55:03     0:00      496.0         0.0         0.1        0.0    SEMG    107     ELTPRT  BEGN    
+ 15:55:03     0:00      496.0         0.0         0.1        0.0    SEMG    223     EMG     BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      EMG     223  KELM            704         36  2 1        36 1.00000E+00       3    36        704         36         36         0 *8**
+ 15:55:03     0:00      496.0         0.0         0.2        0.0    SEMG    229     EMG     BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      EMG     229  BELM            704         36  2 1         8 2.22222E-01       3     1       5632         36         36         0 *8**
+ 15:55:03     0:00      497.0         1.0         0.2        0.0    SEMG    303     EMA     BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      EMA     303  KJJZ           1126       1126  6 1        27 1.77281E-02       3     2       8645         59         63         1 *8**
+ 15:55:03     0:00      497.0         0.0         0.2        0.0    SEMG    306     EMR     BEGN    
+ 15:55:03     0:00      498.0         1.0         0.2        0.0    SEMG    541     EMA     BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      EMA     541  BJJX           1126       1126  6 1         1 8.87311E-04       3     0       1125          0          1         1 *8**
+ 15:55:03     0:00      498.0         0.0         0.2        0.0    SEMG    640  (S)XMTRXIN BEGN    
+ 15:55:03     0:00      498.0         0.0         0.2        0.0    SEMG    651     ADD     BEGN    
+ 15:55:03     0:00      498.0         0.0         0.2        0.0    SEMG    663  (S)SEMG1   BEGN    
+ 15:55:03     0:00      498.0         0.0         0.2        0.0    SEMG    669     PROJVER BEGN    
+ 15:55:03     0:00      498.0         0.0         0.2        0.0    PHASE1A 189     MSGHAN  BEGN    
+ 15:55:03     0:00      498.0         0.0         0.2        0.0    PHASE1A 190     MSGHAN  BEGN    
+ 15:55:03     0:00      498.0         0.0         0.2        0.0    PHASE1A 191  (S)SESUM   BEGN    
+ 15:55:03     0:00      499.0         1.0         0.2        0.0    PHASE1A 201     VECPLOT BEGN    
+ 15:55:03     0:00      499.0         0.0         0.2        0.0    PHASE1A 258     MSGHAN  BEGN    
+ 15:55:03     0:00      499.0         0.0         0.2        0.0    PHASE1A 265  (S)SELG    BEGN    
+ 15:55:03     0:00      499.0         0.0         0.2        0.0    SELG    161     SSG1    BEGN    
+ *8** MODULE SSG1    - DMAP 161 -TRAILER SCRATCH           1          0          2          1          0          0, BLKS=    1*8**
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      SSG1    161  PJX               1       1126  2 1         0 0.00000E+00       3     0          1          0          0         1 *8**
+ 15:55:03     0:00      500.0         1.0         0.2        0.0    SELG    557     VECPLOT BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      VECPLOT 557  SCR 301        1126          6  2 1         3 4.62552E-01       3     1       2245          5          6         1 *8**
+      VECPLOT 557  SCR 302           1          6  2 1         0 0.00000E+00       3     0          1          0          0         1 *8**
+      VECPLOT 557  PJRES             1          6  2 1         0 0.00000E+00       3     0          1          0          0         1 *8**
+ 15:55:03     0:00      500.0         0.0         0.2        0.0    PHASE1A 274     MSGHAN  BEGN    
+ 15:55:03     0:00      500.0         0.0         0.2        0.0    PHASE1A 275  (S)SESUM   BEGN    
+ 15:55:03     0:00      502.0         2.0         0.2        0.0    PHASE1A 280  (S)SELA1   BEGN    
+ 15:55:03     0:00      502.0         0.0         0.2        0.0    PHASE1DR345     BCDR    BEGN    
+ 15:55:03     0:00      502.0         0.0         0.2        0.0    PHASE1DR351     PVT     BEGN    
+ 15:55:03     0:00      503.0         1.0         0.2        0.0    PHASE1DR450  (S)PHASE1E BEGN    
+ 15:55:03     0:00      503.0         0.0         0.2        0.0    PHASE1E 36      FOGLEL  BEGN    
+ 15:55:03     0:00      504.0         1.0         0.2        0.0    PHASE1DR457  (S)PHASE1B BEGN    
+ 15:55:03     0:00      505.0         1.0         0.2        0.0    PHASE1B 49   (S)SEKR0   BEGN    
+ 15:55:03     0:00      505.0         0.0         0.2        0.0    SEKR0   137     VECPLOT BEGN    
+ 15:55:03     0:00      506.0         1.0         0.2        0.0    PHASE1B 65   (S)SEKMR   BEGN    
+ 15:55:03     0:00      506.0         0.0         0.2        0.0    SEKMR   14   (S)SEKR    BEGN    
+ 15:55:03     0:00      506.0         0.0         0.2        0.0    SEKR    17   (S)PMLUSET BEGN    
+ 15:55:03     0:00      506.0         0.0         0.2        0.0    SEKR    23      UPARTN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      UPARTN  23   SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      UPARTN  23   KFF            1125       1125  6 1        27 1.77596E-02       3     2       8645         59         63         0 *8**
+      UPARTN  23   KSF            1125          1  2 1         0 0.00000E+00       3     0          1          0          0      1125 *8**
+      UPARTN  23   KFS               1       1125  2 1         0 0.00000E+00       3     0          1          0          0         1 *8**
+      UPARTN  23   KSS               1          1  6 1         0 0.00000E+00       3     0          1          0          0         1 *8**
+ 15:55:03     0:00      506.0         0.0         0.2        0.0    SEKR    26      VECPLOT BEGN    
+ 15:55:03     0:00      506.0         0.0         0.2        0.0    SEKR    153  (S)SESUM   BEGN    
+ 15:55:03     0:00      508.0         2.0         0.2        0.0    SEKMR   15   (S)SESUM   BEGN    
+ 15:55:03     0:00      510.0         2.0         0.2        0.0    SEKMR   27   (S)PMLUSET BEGN    
+ 15:55:03     0:00      510.0         0.0         0.2        0.0    SEKMR   30   (S)SEMRM   BEGN    
+ 15:55:03     0:00      511.0         1.0         0.2        0.0    SEKMR   51   (S)XADD5   BEGN    
+ 15:55:03     0:00      511.0         0.0         0.2        0.0    PHASE1B 69   (S)PMLUSET BEGN    
+ 15:55:03     0:00      511.0         0.0         0.2        0.0    PHASE1B 72   (S)SEGOA   BEGN    
+ 15:55:03     0:00      511.0         0.0         0.2        0.0    PHASE1B 83   (S)SEMRB   BEGN    
+ 15:55:03     0:00      511.0         0.0         0.2        0.0    SEMRB   20      MATREDU BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MATREDU 20   SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      MATREDU 20   XAA0           1125       1125  6 1         1 8.88889E-04       3     1       1125          1          1         0 *8**
+      MATREDU 20   BSF            1125          1  2 1         0 0.00000E+00       3     0          1          0          0      1125 *8**
+      MATREDU 20   BSS               1          1  6 1         0 0.00000E+00       3     0          1          0          0         1 *8**
+ 15:55:03     0:00      511.0         0.0         0.2        0.0    SEMRB   27      MODTRL  BEGN    
+ *8**   TRAILER XAA0     :        1125        1125           6           1           1           9  *8**
+ 15:55:03     0:00      511.0         0.0         0.2        0.0    SEMRB   91   (S)XADD5   BEGN    
+ 15:55:03     0:00      511.0         0.0         0.2        0.0    PHASE1B 84      UPARTN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      UPARTN  84   SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      UPARTN  84   BFF            1125       1125  6 1         1 8.88889E-04       3     1       1125          1          1         0 *8**
+ 15:55:03     0:00      512.0         1.0         0.2        0.0    PHASE1B 100  (S)SESUM   BEGN    
+ 15:55:03     0:00      515.0         3.0         0.2        0.0    PHASE1B 428  (S)SEGOA   BEGN    
+ 15:55:03     0:00      515.0         0.0         0.2        0.0    PHASE1B 429  (S)SELR    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      XEQUIV  51   YG1               1       1126  2 1         1 9.00000E-04       3     1          1          1          1         0 *8**
+ 15:55:03     0:00      515.0         0.0         0.2        0.0    SELR    65      UPARTN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      UPARTN  65   SCR 301           1       1126  2 1      1125 9.99112E-01       3  1125          1       1125       1125         0 *8**
+      UPARTN  65   YS                1          1  6 1         1 1.00000E+00       3     1          1          1          1         0 *8**
+ 15:55:03     0:00      515.0         0.0         0.2        0.0    PHASE1B 431  (S)SESUM   BEGN    
+ 15:55:03     0:00      518.0         3.0         0.2        0.0    PHASE1B 676     SSG2    BEGN    
+ 15:55:03     0:00      518.0         0.0         0.2        0.0    PHASE1DR469     PVT     BEGN    
+ 15:55:03     0:00      518.0         0.0         0.2        0.0    PHASE1DR620     BCDR    BEGN    
+ 15:55:03     0:00      518.0         0.0         0.2        0.0    NLTRAN  28      VIEW    BEGN    
+ 15:55:03     0:00      518.0         0.0         0.2        0.0    NLTRAN  50   (S)PMLUSET BEGN    
+ 15:55:03     0:00      519.0         1.0         0.2        0.0    NLTRAN  61      DPD     BEGN    
+ 15:55:03     0:00      519.0         0.0         0.2        0.0    NLTRAN  64   (S)SEGOA   BEGN    
+ 15:55:03     0:00      519.0         0.0         0.2        0.0    NLTRAN  74   (S)GMA     BEGN    
+ 15:55:03     0:00      520.0         1.0         0.2        0.0    GMA     44   (S)XMTRXIN BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    GMA     279  (S)XADD5   BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    GMA     765  (S)XADD5   BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    GMA     766  (S)XADD5   BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    NLTRAN  126     COPY    BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    NLTRAN  146     COPY    BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    NLTRAN  148     COPY    BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    NLTRAN  149     COPY    BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    NLTRAN  150     COPY    BEGN    
+ 15:55:03     0:00      520.0         0.0         0.2        0.0    NLTRAN  159     CASE    BEGN    
+ 15:55:03     0:00      521.0         1.0         0.2        0.0    NLTRAN  167     CASE    BEGN    
+ 15:55:03     0:00      521.0         0.0         0.2        0.0    NLTRAN  175     PVT     BEGN    
+ 15:55:03     0:00      521.0         0.0         0.2        0.0    NLTRAN  182     TRLG    BEGN    
+ 15:55:03     0:00      521.0         0.0         0.2        0.0    NLTRAN  193     MATGEN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MATGEN  193  PV1               1        601  2 1       601 1.00000E+00       3   601          1        601        601         0 *8**
+ 15:55:03     0:00      521.0         0.0         0.2        0.0    NLTRAN  194     TRNSP   BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      TRNSP   194  PV1T            601          1  2 1         1 1.00000E+00       3     1        601          1          1         0 *8**
+ 15:55:03     0:00      521.0         0.0         0.2        0.0    NLTRAN  195     MPYAD   BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MPYAD   195  PSF               1       1125  2 1         0 0.00000E+00       3     0          1          0          0         1 *8**
+ 15:55:03     0:00      521.0         0.0         0.2        0.0    NLTRAN  196     MPYAD   BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MPYAD   196  PDTX            601       1125  2 1         0 0.00000E+00       3     0          1          0          0       601 *8**
+ 15:55:03     0:00      521.0         0.0         0.2        0.0    NLTRAN  206     MATMOD  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MATMOD  206  UHST              1       1126  2 1      1126 1.00000E+00       3  1126          1       1126       1126         0 *8**
+      MATMOD  206  UHST              1       1126  2 1      1126 1.00000E+00       3  1126          1       1126       1126         0 *8**
+ 15:55:03     0:00      521.0         0.0         0.2        0.0    NLTRAN  213     UPARTN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      UPARTN  213  SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      UPARTN  213  ULNTH             1       1125  2 1      1125 1.00000E+00       3  1125          1       1125       1125         0 *8**
+      XEQUIV  248  ULNTX             1       1125  2 1      1125 1.00000E+00       3  1125          1       1125       1125         0 *8**
+ 15:55:03     0:00      522.0         1.0         0.2        0.0    NLTRAN  256     SDR1    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      SDR1    256  SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      SDR1    256  SCR 303           1       1126  2 1      1126 1.00000E+00       3  1126          1       1126       1126         0 *8**
+      SDR1    256  UGNIX             1       1126  2 1      1126 1.00000E+00       3  1126          1       1126       1126         0 *8**
+ 15:55:03     0:00      522.0         0.0         0.2        0.0    NLTRAN  259     EMG     BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      EMG     259  KELMNL           16         15  2 1         9 6.00000E-01       3     2         64         15         15         0 *8**
+ 15:55:03     0:00      522.0         0.0         0.2        0.0    NLTRAN  281     EMA     BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      EMA     281  KJJNL          1126       1126  6 1        26 5.99428E-05       3     0         50          0         26      1100 *8**
+ 15:55:03     0:00      522.0         0.0         0.2        0.0    NLTRAN  299     UPARTN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      UPARTN  299  SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      UPARTN  299  KFFNL          1125       1125  6 1         1 1.97531E-05       3     0         25          0          1      1100 *8**
+      UPARTN  299  KSFNL          1125          1  2 1         1 2.22222E-02       3     0         25          0          1      1100 *8**
+      UPARTN  299  KFSNL             1       1125  2 1        25 2.22222E-02       3    25          1         25         25         0 *8**
+      UPARTN  299  KSSNL             1          1  6 1         1 1.00000E+00       3     1          1          1          1         0 *8**
+ 15:55:03     0:00      523.0         1.0         0.2        0.0    NLTRAN  308     ADD5    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      ADD5    308  KRDD           1125       1125  6 1        27 1.77596E-02       3     2       8645         59         63         0 *8**
+ 15:55:03     0:00      523.0         0.0         0.2        0.0    NLTRAN  389     NLCOMB  BEGN    
+ 15:55:03     0:00      523.0         0.0         0.2        0.0    NLTRAN  392     NLTRD2  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      NLTRD2  392  SCR 307        1125       1125  6 1         1 8.88889E-04       3     1       1125          1          1         0 *8**
+      NLTRD2  392  SCR 308        1125       1125  6 1        27 1.77596E-02       3     2       8645         59         63         0 *8**
+ *** USER INFORMATION MESSAGE 4157 (DFMSYO)
+     PARAMETERS FOR SPARSE DECOMPOSITION OF DATA BLOCK  SCRATCH ( TYPE=RSP ) FOLLOW
+                      MATRIX SIZE =     1125 ROWS             NUMBER OF NONZEROES =       11801 TERMS
+           NUMBER OF ZERO COLUMNS =        0        NUMBER OF ZERO DIAGONAL TERMS =           0
+                CPU TIME ESTIMATE =        0 SEC                I/O TIME ESTIMATE =           0 SEC
+       MINIMUM MEMORY REQUIREMENT =      336 KB                  MEMORY AVAILABLE =     4467784 KB
+     MEMORY REQR'D TO AVOID SPILL =     1440 KB              MEMORY USED BY MINDG =         256 KB
+     EST. INTEGER WORDS IN FACTOR =       21 K WORDS         EST. NONZERO TERMS =          60 K TERMS
+     ESTIMATED MAXIMUM FRONT SIZE =      110 TERMS                 RANK OF UPDATE =         128
+ *** USER INFORMATION MESSAGE 6439 (DFMSA)
+     ACTUAL MEMORY AND DISK SPACE REQUIREMENTS FOR SPARSE SYM. DECOMPOSITION
+        SPARSE DECOMP MEMORY USED =     1368 KB                MAXIMUM FRONT SIZE =         110 TERMS  
+          INTEGER WORDS IN FACTOR =        6 K WORDS      NONZERO TERMS IN FACTOR =          60 K TERMS
+   SPARSE DECOMP SUGGESTED MEMORY =     1368 KB
+ *8** Module  DMAP Matrix         Cols       Rows  F T  IBlks  NBlks NumFrt FrtMax 
+      NLTRD2  392  SCR 306        1125       1125 13 1      1      2    125    110 *8**
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      NLTRD2  392  IFSH             61          1  2 1         1 9.83607E+00       3     1        600          9          1         1 *8**
+      NLTRD2  392  ULNTH           183       1125  2 1      1125 1.00000E+00       9  1089        189       1125       1125         0 *8**
+      NLTRD2  392  IFDH              3       1125  2 1      1125 6.66667E-01       3   750          2        750       1125         1 *8**
+ 15:55:03     0:00      523.0         0.0         0.5        0.3    NLTRAN  396     COPY    BEGN    
+ 15:55:03     0:00      523.0         0.0         0.5        0.0    NLTRAN  397  (S)SESUM   BEGN    
+ 15:55:03     0:00      525.0         2.0         0.5        0.0    NLTRAN  456     COPY    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      COPY    456  IFS              61          1  2 1         1 9.83610E+00       3     1        600          9          1         1 *8**
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  457     COPY    BEGN    
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  458     COPY    BEGN    
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  459     COPY    BEGN    
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  460     COPY    BEGN    
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  461     COPY    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      COPY    461  ULNT            183       1125  2 1      1125 1.00000E+00       9  1089        189       1125       1125         0 *8**
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  465     MATGEN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MATGEN  465  PV1               1        183  2 1        61 3.33333E-01       3     1         61        181        181         0 *8**
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  466     TRNSP   BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      TRNSP   466  PV1T            183          1  2 1         1 3.33333E-01       3     0         61          0          1       122 *8**
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  473     MPYAD   BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MPYAD   473  YSNT            183          1  2 1         1 3.33333E-01       3     0         61          0          1       122 *8**
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  475     COPY    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      COPY    475  IFD               3       1125  2 1      1125 6.66700E-01       3   750          2        750       1125         1 *8**
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  476     COPY    BEGN    
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  477     COPY    BEGN    
+ 15:55:03     0:00      525.0         0.0         0.5        0.0    NLTRAN  478     COPY    BEGN    
+ 15:55:03     0:00      526.0         1.0         0.5        0.0    NLTRAN  146     COPY    BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  148     COPY    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      COPY    148  IFDH              3       1125  2 1      1125 6.66700E-01       3   750          2        750       1125         1 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  149     COPY    BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  150     COPY    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      COPY    150  ULNTH           183       1125  2 1      1125 1.00000E+00       9  1089        189       1125       1125         0 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  159     CASE    BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  167     CASE    BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  494     COPY    BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  498     TRLG    BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  502     ADD5    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      ADD5    502  PSV              61          1  2 1         1 9.83607E-01       3     0         60          0          1         1 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  506     MATGEN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MATGEN  506  PPNL             61       1126  2 1         0 0.00000E+00       3     0          1          0          0        61 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  507     TOLAPP  BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  508     APPEND  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      APPEND  508  PPQ              61       1126  2 1         0 0.00000E+00       3     0          1          0          0        61 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  509     APPEND  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      APPEND  509  PSSDH            61          1  2 1         1 9.83600E-01       3     0         60          0          1         1 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  510     APPEND  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      APPEND  510  ULNTR           183       1125  2 1      1125 1.00000E+00       9  1089        189       1125       1125         0 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  511     APPEND  BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  512     APPEND  BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  513     APPEND  BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  515     APPEND  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      APPEND  515  YSNR            183          1  2 1         1 3.33300E-01       3     0         61          0          1       122 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  521     SDR1    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      SDR1    521  SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      SDR1    521  SCR 303         183       1126  2 1      1126 9.99408E-01       9  1089        189       1125       1126         0 *8**
+      SDR1    521  UGNT            183       1126  2 1      1126 9.99408E-01       9  1089        189       1125       1126         0 *8**
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  522     SDR2    BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  523     APPEND  BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  530     OFP     BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    NLTRAN  546  (S)VDR1    BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    VDR1    13      VDR     BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    VDR1    24      OUTPUT2 BEGN    
+ 15:55:03     0:00      526.0         0.0         0.5        0.0    VDR1    57      OFP     BEGN    
+ 15:55:03     0:00      527.0         1.0         0.5        0.0    NLTRAN  553  (S)XMODACC BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      XEQUIV  559  PST              61          1  2 1         1 9.83600E-01       3     0         60          0          1         1 *8**
+ 15:55:03     0:00      528.0         1.0         0.5        0.0    NLTRAN  561  (S)SUPER3  BEGN    
+ 15:55:03     0:00      528.0         0.0         0.5        0.0    SUPER3  78      COPY    BEGN    
+ 15:55:03     0:00      528.0         0.0         0.5        0.0    SUPER3  79      COPY    BEGN    
+ 15:55:03     0:00      529.0         1.0         0.5        0.0    SUPER3  290     SEP4    BEGN    
+ 15:55:03     0:00      529.0         0.0         0.5        0.0    SUPER3  621     SEDRDR  BEGN    
+ 15:55:03     0:00      529.0         0.0         0.5        0.0                            
+ 15:55:03     0:00      529.0         0.0         0.5        0.0    SUPER3  889     PVT     BEGN    
+ 15:55:03     0:00      529.0         0.0         0.5        0.0    SUPER3  917     SEDR    BEGN    
+ 15:55:03     0:00      530.0         1.0         0.5        0.0    SUPER3  983     PVT     BEGN    
+ 15:55:03     0:00      530.0         0.0         0.5        0.0    SUPER3  1007 (S)DBSETOFFBEGN    
+ 15:55:03     0:00      530.0         0.0         0.5        0.0    SUPER3  1027    LCGEN   BEGN    
+ 15:55:03     0:00      531.0         1.0         0.5        0.0    SUPER3  1111    DTIIN   BEGN    
+ 15:55:03     0:00      531.0         0.0         0.5        0.0    SUPER3  1238 (S)SEDISP  BEGN    
+ 15:55:03     0:00      531.0         0.0         0.5        0.0    SEDISP  462  (S)SEGOA   BEGN    
+ 15:55:03     0:00      531.0         0.0         0.5        0.0    SEDISP  575     MATGEN  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MATGEN  575  COLP              1        183  2 1       122 6.66667E-01       3     2         61        182        182         0 *8**
+ 15:55:03     0:00      531.0         0.0         0.5        0.0    SEDISP  576     PARTN   BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      PARTN   576  ULQ              61       1125  2 1      1125 1.00000E+00       5  1055         65       1125       1125         0 *8**
+ 15:55:03     0:00      531.0         0.0         0.5        0.0    SEDISP  577     MODACC  BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      MODACC  577  YS1             183          1  2 1         1 3.33333E-01       3     0         61          0          1       122 *8**
+ 15:55:03     0:00      531.0         0.0         0.5        0.0    SEDISP  578     PARTN   BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      PARTN   578  YQ               61          1  2 1         1 1.00000E+00       3     1         61          1          1         0 *8**
+ 15:55:03     0:00      531.0         0.0         0.5        0.0    SEDISP  579     SDR1    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      SDR1    579  SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      SDR1    579  SCR 303         183       1126  2 1      1126 9.99408E-01       9  1089        189       1125       1126         0 *8**
+      SDR1    579  UPNT            183       1126  2 1      1126 9.99408E-01       9  1089        189       1125       1126         0 *8**
+ 15:55:03     0:00      532.0         1.0         0.5        0.0    SEDISP  580     SDR1    BEGN    
+ *8** Module  DMAP Matrix         Cols       Rows  F T     NzWds     Density  BlockT  StrL    NbrStr    BndAvg    BndMax    NulCol
+      SDR1    580  SCR 301           1       1126  2 1         1 8.88099E-04       3     1          1          1          1         0 *8**
+      SDR1    580  SCR 303          61       1126  2 1      1126 1.00000E+00       5  1090         63       1126       1126         0 *8**
+      SDR1    580  UQ               61       1126  2 1      1126 1.00000E+00       5  1090         63       1126       1126         0 *8**
+ 15:55:03     0:00      532.0         0.0         0.5        0.0    SEDISP  672  (S)SESUM   BEGN    
+ 15:55:03     0:00      534.0         2.0         0.5        0.0    SUPER3  1240    PVT     BEGN    
+ 15:55:03     0:00      534.0         0.0         0.5        0.0    SUPER3  1659 (S)SEDRCVR BEGN    
+ 15:55:03     0:00      535.0         1.0         0.5        0.0    SEDRCVR 406     SDR2    BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 417  (S)COMBOUT BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 418  (S)COMBOUT BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 419  (S)COMBOUT BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 420  (S)COMBOUT BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 429     SDR2    BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 446  (S)COMBOUT BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 512     SDRHT   BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 523     MERGEOFPBEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 524     MERGEOFPBEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 525     MERGEOFPBEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 526     MERGEOFPBEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1211 (S)SEDRCVR3BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1226    OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1267    OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1271    MATMOD  BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1375    OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1380    OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1789 (S)SEDRCVR4BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR427      OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR437      OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4109     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4116     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4117     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4119     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4121     OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4122     OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4182     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4183     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4184     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4238     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR4563     OFP     BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1946    OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 1973    OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 2028    OUTPUT2 BEGN    
+ 15:55:03     0:00      535.0         0.0         0.5        0.0    SEDRCVR 2045    OUTPUT2 BEGN    
+ 15:55:03     0:00      536.0         1.0         0.5        0.0    NLTRAN  563  (S)PRTSUM  BEGN    
+ 15:55:03     0:00      536.0         0.0         0.5        0.0    NLTRAN  564     EXIT    BEGN    
+
+ *** TOTAL MEMORY AND DISK USAGE STATISTICS ***
+
+ +---------- SPARSE SOLUTION MODULES -----------+         +------------- MAXIMUM DISK USAGE -------------+
+      HIWATER               SUB_DMAP        DMAP               HIWATER               SUB_DMAP        DMAP
+      (WORDS)   DAY_TIME      NAME         MODULE                 (MB)   DAY_TIME      NAME         MODULE
+    382102780   15:55:03    NLTRAN    392  NLTRD2               40.000   15:55:03    NLTRAN    564  EXIT    
+
+
+ *** DATABASE USAGE STATISTICS ***
+ 
+ +------------------ LOGICAL DBSETS ------------------+   +------------------------- DBSET FILES -------------------------+
+  DBSET      ALLOCATED   BLOCKSIZE        USED    USED     FILE       ALLOCATED     HIWATER       HIWATER  I/O TRANSFERRED
+              (BLOCKS)     (WORDS)    (BLOCKS)       %                 (BLOCKS)    (BLOCKS)          (MB)             (GB)
+ 
+  MASTER          5000       32768          52    1.04     MASTER          5000          52        13.000            0.284
+  DBALL        2000000       32768          31    0.00     DBALL        2000000          31         7.750            0.060
+  OBJSCR          5000        8192         300    6.00     OBJSCR          5000         300        18.750            0.023
+  SCRATCH      4005822       32768          11    0.00    (MEMFILE         5822         203        50.750            0.000)
+                                                           SCRATCH      2000000           1         0.250            0.000
+                                                           SCR300       2000000           1         0.250            0.000
+                                                                                                            ==============
+                                                                                                     TOTAL:          0.367
+ 
+ *** BUFFER POOL AND SCRATCH 300 USAGE STATISTICS ***
+ 
+ +----------------- BUFFER POOL -----------------+      +-------------------------- SCRATCH 300 --------------------------+ 
+   OPTION        BLOCKS      BLOCKS      BLOCKS           OPTION    HIWATER               SUB_DMAP        DMAP     OPN/CLS
+  SELECTED     ALLOCATED     REUSED     RELEASED         SELECTED  (BLOCKS)   DAY_TIME      NAME         MODULE    COUNTER
+  GINO,EXEC        5819        4457           0              2           1    15:55:03    PREFACE     0  PREFACE       0
+
+
+ *** SUMMARY OF PHYSICAL FILE I/O ACTIVITY ***
+
+ ASSIGNED PHYSICAL FILE NAME                                   RECL (BYTES)  READ/WRITE COUNTS   WSIZE  (WNUM)  MAP-I/O CNT
+ ------------------------------------------------------------  -----------  -------------------  -------------  -----------
+ c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.SCRATCH       262144          0/1            N/A            N/A          
+ c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.OBJSCR         65536          0/369          N/A            N/A          
+ c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.MASTER        262144          3/1160         N/A            N/A          
+ c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.DBALL         262144         73/174          N/A            N/A          
+ c:/.../steel_fixed_step_s-steel_fixed_step.T19696_48.SCR300        262144          0/1            N/A            N/A          
+ c:/program files/siemens/.../nxn11p02/em64tntl/SSS.MASTERA          65536         73/0            N/A            N/A          
+ c:/program files/siemens/.../nxn11p02/em64tntl/SSS.MSCOBJ           65536        295/0            N/A            N/A          
+ 

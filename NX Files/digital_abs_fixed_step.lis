@@ -1,0 +1,179 @@
+-----------------------------------
+Nastran to Simcenter v11.0.2.7 Translator 
+Nastran Vendor : NX 
+Nastran Version: V11.0.0 
+-----------------------------------
+Date : 27-Dec-26  
+Input File : C:\455-Project\digital_abs_fixed_step.dat 
+Import Mode : Import 
+Data Checking : Standard 
+-----------------------------------
+
+
+*** 15:58:53 ***
+Parsing input file... 
+...There are 3132 lines in the dat files (and all included files) 
+Input file parsed 
+
+*** 15:58:53 ***
+Evaluating bulk data cards... 
+Bulk data cards evaluated 
+
+*** 15:58:53 ***
+Reading Case Control information... 
+ 
+Case Control information processed 
+
+*** 15:58:53 ***
+Setting solver file unit system... 
+...Searching solver file for PARAM,UNITSYS card... 
+
+***WARNING : Unable to recover PARAM,UNITSYS card. Solver file unit system 
+             defaulting to (N)(m)(kg)Celsius 
+
+Solver file unit system set 
+
+*** 15:58:53 ***
+Reading element data... 
+Element data processed 
+
+*** 15:58:53 ***
+Reading node and coordinate system data... 
+Node and coordinate system data processed 
+
+*** 15:58:53 ***
+Reading load data... 
+Load data processed 
+
+*** 15:58:53 ***
+Reading physical property data... 
+Physical property data processed 
+
+*** 15:58:53 ***
+Reading material data... 
+Material data processed 
+
+*** 15:58:53 ***
+Reading constraint data... 
+Constraint data processed 
+
+*** 15:58:53 ***
+Assembling case control data... 
+...Creating a fem of analysis type 'Thermal' 
+...Creating a solution of analysis type 'Thermal' 
+...Import selective loads as a field data 
+Case control data assembled 
+
+*** 15:58:53 ***
+Assembling case control SET data... 
+Case control SET data assembled... 
+
+*** 15:58:53 ***
+Assembling node data... 
+...Generating a group for nodes referenced by CONV and RADBC... 
+Node data assembled 
+
+*** 15:58:53 ***
+Assembling physical property data... 
+...Processing PSOLID physical properties... 
+Physical property data assembled 
+
+*** 15:58:53 ***
+Assembling element data... 
+...Processing CHEXA elements... 
+Element data assembled 
+...Processing TEMP loads... 
+
+*** 15:58:53 ***
+Assembling load data... 
+Load data generated 
+
+*** 15:58:53 ***
+Assembling constraint data... 
+...Processing SPC constraints... 
+...Processing GRID constraints... 
+Constraint data assembled 
+
+*** 15:58:53 ***
+Assembling material data... 
+...Processing MAT4 materials... 
+...Processing TSTEPNL materials... 
+Material data assembled 
+
+*** 15:58:53 ***
+Assembling PARAM data... 
+...Processing PARAM cards for bulk data... 
+PARAM data assembled 
+
+*** 15:58:53 ***
+Assembling solution information... 
+...Solver set to NX Nastran... 
+...Analysis type set to Thermal... 
+...Solution type set to SOL 159... 
+...Solution name set to 'digital_abs_fixed_step'... 
+...Processing solver parameters... 
+...Processing solution attributes... 
+......Adopting output requests... 
+...Processing global simulation objects... 
+...Processing global loads... 
+......Adopting solver set "TEMP(INIT) SS. SID 20"... 
+...Subcase 1 assigned step name 'SUBCASE 1'... 
+......Adopting CONV... 
+Solution information assembled 
+
+*** 15:58:53 ***
+Compacting element associated data... 
+Element associated data compacted 
+
+*** 15:58:53 ***
+---------------------
+ANALYSIS OF BULK DATA 
+---------------------
+****************************************************************
+* Card     | Cards      | Entities   | Min Id     | Max Id     *
+* Name     | Recognized | Imported   |            |            *
+****************************************************************
+* CHBDYG   | 16         | 0          |            |            *
+* CHEXA    | 704        | 704        | 1          | 704        *
+* CONV     | 16         | 16         |            |            *
+* GRID     | 1126       | 1125       | 1          | 1125       *
+* MAT4     | 3          | 3          | 1          | 3          *
+* PARAM    | 1          | 1          |            |            *
+* PCONV    | 1          | 0          |            |            *
+* PSOLID   | 2          | 2          | 1          | 2          *
+* SPC      | 1          | 0          |            |            *
+* TEMP     | 525        | 526        | 20         | 20         *
+* TEMPD    | 1          | 1          | 20         | 20         *
+* TSTEPNL  | 1          | 1          | 30         | 30         *
+****************************************************************
+
+
+--------------------
+SUMMARY OF BULK DATA 
+--------------------
+Run Date : 27-Dec-26  
+Time : 15:58:53  
+ 
+Input File : C:\455-Project\digital_abs_fixed_step.dat 
+ 
+*************************************************************
+* Entity             | Number     | Min Id     | Max Id     *
+*                    | Imported   |            |            *
+*************************************************************
+* Nodes              | 1125       | 1          | 1125       *
+* Restraints         | 16         |            |            *
+* Elements           | 704        | 1          | 704        *
+* Physicals          | 2          | 1          | 2          *
+* Materials          | 3          | 1          | 3          *
+* Loads              | 526        | 20         | 20         *
+* Modeling Object    | 2          | 30         | 30         *
+*************************************************************
+
+>>> 1 Warnings found 
+>>> 0 Errors found 
+
+*** 15:58:53 ***
+Uploading Nastran model to Simcenter
+
+*** 15:58:54 ***
+Nastran model uploaded to Simcenter

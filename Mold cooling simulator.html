@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mold cooling simulator</title>
+<meta name="claude:search" content="Interactive simulator of an injection mold cooling a plastic part, two inserts side by side: steel and plastic (Digital ABS). Pick the part shape, drag sliders for water, melt and ejection temperature, wall and insert thickness, and slow down, speed up or scrub time. Black and white page where only temperature has colour, with live charts, a Start button and a table of saved results. Also: injection molding cooling time calculator, rapid tooling heat transfer app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Black on white. The only colour on the page is temperature, plus a pale blue for water. */
+:root{color-scheme:light;--dye:#fff;--well:#f2f2f2;--deep:#111;--soft:#5a5a5a;--water:#1a73c9;--panel:#f6f6f6;--ink:#111;--mute:#5a5a5a;--rule:#cfcfcf;--act:#111;--on:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,fieldset{margin:0;padding:0;border:0}
+button,select,input{font:inherit;color:inherit}
+button,select,summary,label{cursor:pointer}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+.top,.live,.data{background:var(--dye);color:var(--ink);padding-inline:max(16px,2.6vw)}
+@media(min-width:1040px){main{grid-template-columns:minmax(0,1fr) 372px;grid-template-rows:auto auto 1fr;min-height:100vh;background:linear-gradient(to left,#f6f6f6 372px,#fff 372px)}.panel{grid-column:2;grid-row:1/4;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{padding-block:18px 12px}
+h1{font-size:17px;font-weight:600;color:var(--soft)}
+#finding{font:600 clamp(23px,2.5vw,33px)/1.15 Inter,"Segoe UI",system-ui,sans-serif;margin-top:4px;text-wrap:balance;letter-spacing:-.015em;min-height:1.15em}
+#sub{color:var(--soft);margin-top:6px;text-wrap:pretty}
+</style>
+<header class="top">
+  <h1>Mold cooling simulator</h1>
+  <p id="finding" aria-live="polite">Which insert cools the part faster?</p>
+  <p id="sub">Choose a part and set the cooling, then press Start.</p>
+</header>
+
+<style>
+.live{display:grid;grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);column-gap:14px;padding-block:4px 12px}
+@media(max-width:1039px) and (min-height:620px){html{scroll-padding-top:min(62vh,500px)}.live{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 #cfcfcf}}
+.head{display:flex;align-items:center;gap:10px;height:46px}
+.head select{appearance:none;font-weight:600;font-size:17px;height:38px;padding:0 30px 0 12px;border:1px solid #111;border-radius:4px;background:var(--dye) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center;flex:0 1 auto;text-overflow:ellipsis}
+.head option{background:#fff;color:#111}
+.state{flex:none;margin-left:auto;text-align:right;white-space:nowrap;font-weight:500;line-height:1.15}
+.pic{position:relative;height:clamp(170px,36vh,400px);background:var(--dye);touch-action:pan-y}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.own{display:flex;margin-top:8px;border:1px solid #111;border-radius:4px;overflow:hidden}
+.own label{flex:1 1 auto;text-align:center;font-weight:500;font-size:14px;line-height:38px;white-space:nowrap}
+.own label+input+label,.own label:not(:nth-of-type(1)){border-left:1px solid #111}
+.own input:checked+label{background:#111;color:#fff;font-weight:600}
+.own input:focus-visible+label{outline:3px solid var(--water);outline-offset:-4px}
+.scale{position:relative;align-self:stretch;margin:46px 0 46px}
+.scale i{position:absolute;left:0;top:6px;bottom:6px;width:14px;border:1px solid #111}
+.scale div{position:absolute;left:0;top:6px;bottom:6px;right:0}
+.scale span{position:absolute;left:20px;bottom:calc(var(--p)*100%);transform:translateY(50%);font-size:13px;line-height:1.1;font-weight:600}
+.scale span b{display:block;font-weight:400;color:var(--soft)}
+.time{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:12px}
+.time button{flex:none;height:46px;border-radius:4px;border:1px solid #111;background:none;display:grid;place-items:center;width:46px}
+.time #play{background:#111;color:#fff;width:auto;padding:0 18px 0 14px;font-weight:600;display:flex;gap:8px;align-items:center;min-width:132px;font-size:17px}
+.time button:disabled{opacity:.4;cursor:default}.time svg{width:20px;height:20px;fill:currentColor}
+.speed{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px;margin-left:8px}
+.speed output{font-weight:600;font-size:19px;min-width:4.6em;line-height:1.05}
+.speed output small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+#speed{appearance:none;width:100%;height:44px;background:none;margin:0}
+#speed::-webkit-slider-runnable-track{height:10px;background:repeating-linear-gradient(90deg,#111 0 1.5px,#0000 1.5px calc((100% - 1.5px)/7)) center/calc(100% - 18px) 10px no-repeat,linear-gradient(#111,#111) center/calc(100% - 18px) 1.5px no-repeat}
+#speed::-moz-range-track{height:10px;background:linear-gradient(#111,#111) center/100% 1.5px no-repeat}
+#speed::-webkit-slider-thumb{appearance:none;width:18px;height:32px;margin-top:-11px;border-radius:3px;background:#111;border:0}
+#speed::-moz-range-thumb{width:12px;height:26px;border-radius:3px;background:#111;border:0}
+@media(max-width:620px){
+.live{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+.head{height:auto;display:block;padding-bottom:6px}.head select{max-width:none;width:100%;font-size:16px;padding-left:8px}.state{text-align:left;margin-top:4px;font-size:15px}
+.pic{height:clamp(130px,24vh,190px)}.own label{font-size:14px;line-height:36px}.own em{display:none}
+.scale{grid-column:1/-1;grid-row:2;margin:8px 0 0;height:32px}.scale i{top:0;bottom:auto;right:0;width:auto;height:9px}.scale div{top:0;bottom:0}
+.scale span{left:clamp(0px,calc(var(--p)*100% - 16px),calc(100% - 78px));bottom:0;transform:none;white-space:nowrap}.scale span b{display:inline;margin-left:3px}
+.time #play{min-width:0;padding:0 12px}.time{flex-wrap:wrap}.time #play{flex:1}.speed{order:3;flex:1 0 100%;margin-left:0;column-gap:8px}.speed output{min-width:4.2em}
+}
+.own em{font-style:normal}
+</style>
+<section class="live" aria-label="Simulation">
+  <div class="mold">
+    <div class="head"><label class="vh" for="matA">Insert material of the left mold</label><select id="matA"></select><p class="state" id="stA"></p></div>
+    <div class="pic" id="picA"><canvas id="cvA" role="img" aria-label="Temperature in the left mold"></canvas></div>
+    <fieldset class="own"><legend class="vh">Clock of the left mold</legend>
+      <input class="vh" type="radio" name="clkA" id="slowA" value="slow"><label for="slowA">Slower</label>
+      <input class="vh" type="radio" name="clkA" id="sameA" value="same" checked><label for="sameA">Same<em> clock</em></label>
+      <input class="vh" type="radio" name="clkA" id="fastA" value="fast"><label for="fastA">Faster</label></fieldset>
+  </div>
+  <div class="scale" id="scale" aria-hidden="true"></div>
+  <div class="mold">
+    <div class="head"><label class="vh" for="matB">Insert material of the right mold</label><select id="matB"></select><p class="state" id="stB"></p></div>
+    <div class="pic" id="picB"><canvas id="cvB" role="img" aria-label="Temperature in the right mold"></canvas></div>
+    <fieldset class="own"><legend class="vh">Clock of the right mold</legend>
+      <input class="vh" type="radio" name="clkB" id="slowB" value="slow"><label for="slowB">Slower</label>
+      <input class="vh" type="radio" name="clkB" id="sameB" value="same" checked><label for="sameB">Same<em> clock</em></label>
+      <input class="vh" type="radio" name="clkB" id="fastB" value="fast"><label for="fastB">Faster</label></fieldset>
+  </div>
+  <div class="time">
+    <button id="restart" aria-label="Back to the start" title="Back to the start"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
+    <button id="play" disabled><svg viewBox="0 0 20 20"><path id="playIcon" d="M5 3l12 7-12 7z"/></svg><span id="playText">Start</span></button>
+    <div class="speed"><output id="speedText" for="speed">1×<small>real time</small></output>
+      <input id="speed" type="range" min="0" max="7" step="1" value="2" aria-label="Playback speed of both molds"></div>
+    <button id="full" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 20 20"><path d="M3 3h6v2H5v4H3zM11 3h6v6h-2V5h-4zM3 11h2v4h4v2H3zM15 11h2v6h-6v-2h4z"/></svg></button>
+  </div>
+</section>
+
+<style>
+.data{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:94px;padding-block:10px 26px;align-content:start}
+.made{display:flex;align-items:center;gap:7px;height:30px;overflow:hidden;white-space:nowrap}
+.made svg{flex:0 1 26px;height:15px;fill:#111}
+.made b{flex:none;font-weight:600;margin-right:3px}
+.now{display:flex;flex-wrap:wrap;column-gap:18px;margin-top:4px;font-weight:500}
+.now span::before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--c);vertical-align:middle;margin-right:7px}
+.now b{display:inline-block;min-width:3.6em;font-weight:600}
+.chart{position:relative;height:clamp(120px,19vh,190px);margin-top:4px;touch-action:none;cursor:ew-resize}
+.chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4px 14px;margin:14px 0 0;border-top:1px solid #111;padding-top:10px}
+.fig div{display:flex;flex-direction:column}
+.fig dt{font-size:15px;color:var(--soft);line-height:1.2}
+.fig dd{margin:0;font:600 23px/1.25 Inter,"Segoe UI",system-ui,sans-serif}
+.fig dd small{display:block;font:400 15px/1.25 Inter,"Segoe UI",system-ui,sans-serif;color:var(--soft)}
+.log{grid-column:1/-1;margin-top:26px;border-top:1px solid #111;padding-top:12px}
+.log .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.log h2{font-size:19px;font-weight:600;margin-right:auto}
+.log button{height:40px;padding:0 14px;border:1px solid #111;border-radius:4px;background:#fff;font-weight:500}.log #keep{background:#111;color:#fff}.log button:disabled{opacity:.4;cursor:default}
+#logNote{font-size:15px;color:var(--soft);margin-top:8px;max-width:75ch}
+.scroll{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}th{font-weight:500;color:var(--soft)}td:nth-child(2){white-space:normal;min-width:180px}
+.log td button{height:32px;width:32px;padding:0;border:0;font-size:20px;line-height:1}
+.fig .bad small{color:#111;font-weight:600}
+@media(max-width:620px){.data{column-gap:14px}.fig{grid-template-columns:1fr}.fig div{display:block}.now{display:block}.now span{display:block}.made svg{flex-basis:20px}.made{gap:4px}}
+</style>
+<section class="data" aria-label="Results">
+  <div><p class="made" id="mdA"></p><p class="now" id="nwA"></p>
+    <div class="chart" id="chA" role="slider" tabindex="0" aria-label="Time in the left mold, drag to move" aria-valuemin="0"><canvas></canvas></div><dl class="fig" id="fgA"></dl></div>
+  <div><p class="made" id="mdB"></p><p class="now" id="nwB"></p>
+    <div class="chart" id="chB" role="slider" tabindex="0" aria-label="Time in the right mold, drag to move" aria-valuemin="0"><canvas></canvas></div><dl class="fig" id="fgB"></dl></div>
+  <div class="log"><div class="bar"><h2>Saved results</h2><button id="keep" disabled>Save this result</button><button id="copy" hidden>Copy table</button><button id="clear" hidden>Clear</button></div>
+    <p id="logNote">Save a result, change a setting and save again to compare. The copied table can be pasted into Excel, Word or PowerPoint.</p>
+    <div class="scroll"><table id="logT" hidden><thead><tr><th>Part</th><th>Settings changed from the report</th><th>Left insert</th><th>Cooling</th><th>Surface</th><th>Right insert</th><th>Cooling</th><th>Surface</th><th>Ratio</th><th><span class="vh">Remove</span></th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
+<style>
+.panel{background:var(--panel);border-left:1px solid var(--rule);padding:16px max(16px,2.6vw) 28px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));column-gap:36px}
+.panel h2{font-size:19px;font-weight:600;margin:14px 0 6px}
+.set:first-child h2{margin-top:0}
+.shapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.shapes button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:74px;padding:9px 2px 6px;border:1px solid var(--rule);border-radius:4px;background:none;font-size:13px;line-height:1.1;font-weight:500}
+.shapes svg{height:32px;width:80%;fill:currentColor}
+.shapes [aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+.note{font-size:15px;color:var(--mute);margin:8px 0 4px;min-height:2.9em}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:9px}
+.row label{font-weight:500}
+.val{display:flex;align-items:baseline;gap:4px}
+.val input{width:4.6em;height:30px;text-align:right;border:0;border-bottom:1px solid var(--rule);background:none;padding:0 2px;font-weight:600;font-size:17px;appearance:textfield;-moz-appearance:textfield}
+.val input::-webkit-inner-spin-button{display:none}
+.val i{font-style:normal;color:var(--mute);min-width:2.1em;font-size:15px}
+.row input[type=range]{grid-column:1/-1;appearance:none;width:100%;height:34px;margin:0;background:none;position:relative}
+.row input[type=range]::-webkit-slider-runnable-track{height:16px;background:linear-gradient(var(--ink),var(--ink)) calc(var(--b)*(100% - 16px) + 7px) 0/2px 16px no-repeat,linear-gradient(90deg,var(--act) calc(var(--v)*100%),var(--rule) 0) center/100% 4px no-repeat}
+.row input[type=range]::-moz-range-track{height:16px;background:linear-gradient(var(--ink),var(--ink)) calc(var(--b)*(100% - 16px) + 7px) 0/2px 16px no-repeat,linear-gradient(90deg,var(--act) calc(var(--v)*100%),var(--rule) 0) center/100% 4px no-repeat}
+.row input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:28px;margin-top:-6px;border-radius:3px;background:var(--act);border:2px solid var(--panel)}
+.row input[type=range]::-moz-range-thumb{width:12px;height:24px;border-radius:3px;background:var(--act);border:2px solid var(--panel)}
+.row p{grid-column:1/-1;font-size:14px;line-height:1.3;color:var(--mute);margin-top:-3px}
+.pick{margin-top:10px}.pick>span,.pick>label{display:block;font-weight:500;margin-bottom:5px}
+.pick select{width:100%;height:42px;border:1px solid var(--rule);border-radius:4px;background:var(--panel);padding:0 10px;font-weight:600}
+.two{display:flex;border:1px solid var(--act);border-radius:4px;overflow:hidden}
+.two button{flex:1;height:38px;border:0;background:none;font-weight:500;padding:0 4px}
+.two button+button{border-left:1px solid var(--act)}
+.two [aria-pressed=true]{background:var(--act);color:var(--on);font-weight:600}
+.panel summary{margin-top:20px;font-size:19px;font-weight:600;padding:8px 0;border-top:1px solid var(--rule)}
+#reset{margin-top:16px;height:46px;width:100%;border:1px solid var(--act);border-radius:4px;background:none;color:var(--act);font-weight:600}
+#install{margin-top:8px;height:46px;width:100%;border:1px solid #111;border-radius:4px;background:#111;color:#fff;font-weight:600}
+#reset:disabled{border-color:var(--rule);color:var(--mute);cursor:default}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:500}.check input{width:20px;height:20px;accent-color:var(--act)}
+</style>
+<aside class="panel" aria-label="Settings">
+  <div class="sets">
+    <div class="set"><h2>Part</h2><div class="shapes" id="shapes"></div><p class="note" id="shapeNote"></p>
+      <div class="pick"><label for="plastic">Plastic</label><select id="plastic"></select></div><div id="gPart"></div></div>
+    <div class="set"><h2>Mold</h2><div id="gMold"></div>
+      <div class="pick"><span>Cooling water runs</span><div class="two" id="layout"><button data-v="face">behind the insert</button><button data-v="channels">in round channels</button></div></div></div>
+    <div class="set"><h2>Cycle</h2><div id="gCycle"></div>
+      <div class="pick"><span>While the mold is open</span><div class="two" id="air"><button data-v="10">still air</button><button data-v="100">air blast</button></div></div></div>
+  </div>
+  <button id="reset" disabled>Back to the report's values</button>
+  <button id="install" hidden>Install as a desktop app</button>
+  <details id="more"><summary>All other parameters</summary>
+    <div class="sets">
+      <div class="set"><h2>Heat transfer</h2><div id="gHeat"></div><label class="check"><input type="checkbox" id="perfect" checked>Perfect contact between plastic and insert</label><div id="gContact" hidden></div></div>
+      <div class="set"><h2 id="hPl">Plastic</h2><div id="gPl"></div></div>
+      <div class="set"><h2 id="hA">Left insert</h2><div id="gA"></div></div>
+      <div class="set"><h2 id="hB">Right insert</h2><div id="gB"></div></div>
+      <div class="set"><h2>Timeline</h2><div id="gTime"></div></div>
+    </div>
+  </details>
+</aside>
+</main>
+
+<style>
+.about{border-top:1px solid var(--rule);padding:30px max(16px,2.6vw) 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 44px}
+.about h2{font-size:19px;font-weight:600;margin-bottom:4px}
+.about p{max-width:62ch}
+</style>
+<section class="about">
+  <div><h2>What you see</h2><p>A cut through a closed mold: plastic in the middle, the insert around it, cooling water outside. An insert is the replaceable block that carries the shape of the part. Every shot fills the cavity with melt at once. The mold opens when the hottest point of the part has cooled to the ejection temperature.</p></div>
+  <div><h2>How far to trust it</h2><p>With the flat plate and water behind the insert, it gives the report's 1D results: 9.3 s and 67.5 s in the first shot, 9.6 s and 101 s after warm-up. The other shapes agree within 1% with a separate 2D calculation. The conductivity of Digital ABS is uncertain. Published values run from 0.15 to 0.6 W/m·K, so try that range under All other parameters.</p></div>
+  <div><h2>What is left out</h2><p>Filling and packing, shrinkage away from the wall, properties that change with temperature, strength and wear. The dashed line marks where a plastic insert starts to soften (its heat deflection temperature, HDT). No deformation is calculated. Corners are perfectly sharp, so their peak temperatures are upper values.</p></div>
+</section>
+
+<script id="sim">
+'use strict';
+/* 2D transient conduction in a mold cross-section: part + insert + cooling water, repeated shots.
+   Lengths in mm, time in s, temperature in degC. Finite volumes on a graded grid, Douglas ADI in time. */
+
+const CHANNEL_D = 5, CHANNEL_WALL = 2;             // round channels: diameter, insert material outside them [mm]
+const Q0 = -50, QS = 500 / 65535;                 // stored frames: 16-bit steps of 0.008 degC, starting at -50 degC
+
+/* Part cross-sections, origin at the top-left corner of the part. `cut`: a slice of a wide part (sides are symmetry planes), of which at least `see` mm stay in the picture. */
+function partShape(name, w) {
+  if (name === 'pad') return { w: 24, h: 2 * w, see: 17, cut: true, rects: [[0, 0, 24, w], [6, w, 18, 2 * w]],
+    outline: [[0, 0], [24, 0], [24, w], [18, w], [18, 2 * w], [6, 2 * w], [6, w], [0, w]], under: [[0, w], [6, w], [6, 2 * w], [18, 2 * w], [18, w], [24, w]], over: [[0, 0], [24, 0]] };
+  if (name === 'rib') { const a = 10 - w / 2, b = 10 + w / 2, h = w + 8; return { w: 20, h, see: 15, cut: true, rects: [[0, 0, 20, w], [a, w, b, h]],
+    outline: [[0, 0], [20, 0], [20, w], [b, w], [b, h], [a, h], [a, w], [0, w]], under: [[0, w], [a, w], [a, h], [b, h], [b, w], [20, w]], over: [[0, 0], [20, 0]] }; }
+  if (name === 'box') return { w: 16, h: 10, cut: false, rects: [[0, 0, 16, w], [0, w, w, 10], [16 - w, w, 16, 10]],
+    outline: [[0, 0], [16, 0], [16, 10], [16 - w, 10], [16 - w, w], [w, w], [w, 10], [0, 10]],
+    under: [[0, 10], [w, 10], [w, w], [16 - w, w], [16 - w, 10], [16, 10]], over: [[0, 10], [0, 0], [16, 0], [16, 10]] };
+  if (name === 'bar') { const d = 3 * w, r = d / 2, arc = (a0, a1) => Array.from({ length: 41 }, (_, i) => { const a = a0 + (a1 - a0) * i / 40; return [r + r * Math.cos(a), r + r * Math.sin(a)]; });
+    return { w: d, h: d, cut: false, circle: [r, r, r], outline: arc(0, 2 * Math.PI), under: arc(Math.PI, 0), over: arc(Math.PI, 2 * Math.PI) }; }
+  return { w: 20, h: w, see: 9, cut: true, rects: [[0, 0, 20, w]], outline: [[0, 0], [20, 0], [20, w], [0, w]], under: [[0, w], [20, w]], over: [[0, 0], [20, 0]] };
+}
+
+/* Whole mold: block size, position of the part, cooled faces or round channels. */
+function geometry(p) {
+  const s = partShape(p.shape, p.wall), chan = p.layout === 'channels', b = chan ? p.insert + CHANNEL_D + CHANNEL_WALL : p.insert;
+  const ox = s.cut ? 0 : b, oy = b, W = s.w + 2 * ox, H = s.h + 2 * b, r = CHANNEL_D / 2, ch = [];
+  if (chan) {
+    const n = Math.max(1, Math.round(s.w / 10));
+    for (let i = 0; i < n; i++) { const x = ox + s.w * (i + .5) / n; ch.push([x, r + CHANNEL_WALL, r], [x, H - r - CHANNEL_WALL, r]); }
+    if (!s.cut && !s.circle) ch.push([r + CHANNEL_WALL, H / 2, r], [W - r - CHANNEL_WALL, H / 2, r]);
+  }
+  return { ...s, ox, oy, W, H, channels: ch, cooledX: !chan && !s.cut, cooledY: !chan };
+}
+
+/* Graded 1D mesh: exact lines at the part walls, fine next to them, coarser further away. */
+function mesh1D(L, walls, zones, h0, grow, hmax) {
+  const size = x => { let v = hmax; for (const w of walls) v = Math.min(v, h0 + grow * Math.abs(x - w)); for (const [a, b, h] of zones) v = Math.min(v, h + grow * Math.max(a - x, x - b, 0)); return v; };
+  const pts = [0, ...walls.filter(x => x > 1e-9 && x < L - 1e-9), L].sort((a, b) => a - b).filter((x, i, a) => !i || x - a[i - 1] > 1e-6), e = [0];
+  for (let q = 0; q + 1 < pts.length; q++) {
+    const a = pts[q], b = pts[q + 1], m = 400, c = new Float64Array(m + 1);
+    for (let i = 0; i < m; i++) c[i + 1] = c[i] + (b - a) / m / size(a + (b - a) * (i + .5) / m);
+    let n = Math.max(1, Math.ceil(c[m] - 1e-6)); if (n % 2 === 0) n++;
+    for (let i = 1, k = 0; i < n; i++) { const g = c[m] * i / n; while (c[k + 1] < g) k++; e.push(a + (b - a) * (k + (g - c[k]) / (c[k + 1] - c[k])) / m); }
+    e.push(b);
+  }
+  return Float64Array.from(e);
+}
+
+function buildGrid(p, fine = 1) {
+  const g = geometry(p), h0 = Math.min(.055, p.wall / 36) / fine, grow = .22 / fine, hmax = 1.2 / fine, wx = [], wy = [], zx = [], zy = [];
+  if (g.circle) { const [cx, cy, r] = g.circle, h = r / 24 / fine; zx.push([g.ox + cx - r, g.ox + cx + r, h]); zy.push([g.oy + cy - r, g.oy + cy + r, h]); }
+  else for (const [x0, y0, x1, y1] of g.rects) {
+    for (const x of [x0, x1]) wx.push(g.ox + x); wy.push(g.oy + y0, g.oy + y1);
+    const hc = p.wall / 22 / fine;                 // at least 22 cells across every wall
+    if (x1 - x0 < 2.2 * p.wall) zx.push([g.ox + x0, g.ox + x1, hc]); if (y1 - y0 < 2.2 * p.wall) zy.push([g.oy + y0, g.oy + y1, hc]);
+  }
+  for (const [cx, cy, r] of g.channels) { zx.push([cx - r, cx + r, .4 / fine]); zy.push([cy - r, cy + r, .4 / fine]); }
+  const xe = mesh1D(g.W, [...new Set(wx)].filter(x => !g.cut || (x > 1e-9 && x < g.W - 1e-9)), zx, h0, grow, hmax), ye = mesh1D(g.H, [...new Set(wy)], zy, h0, grow, hmax);
+  const nx = xe.length - 1, ny = ye.length - 1, mid = e => Float64Array.from({ length: e.length - 1 }, (_, i) => (e[i] + e[i + 1]) / 2), x = mid(xe), y = mid(ye);
+  const type = new Uint8Array(nx * ny);           // 0 insert, 1 part, 2 water
+  let reach = g.circle ? g.circle[2] : 0;         // stair-step circle: move the limit until its area is that of the true circle
+  if (g.circle) for (let it = 0; it < 12; it++) { let A = 0; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (Math.hypot(x[i] - g.ox - g.circle[0], y[j] - g.oy - g.circle[1]) < reach) A += (xe[i + 1] - xe[i]) * (ye[j + 1] - ye[j]); reach *= 1 + .5 * (Math.sqrt(Math.PI * g.circle[2] ** 2 / A) - 1); }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const u = x[i] - g.ox, v = y[j] - g.oy; let t = 0;
+    if (g.circle ? Math.hypot(u - g.circle[0], v - g.circle[1]) < reach : g.rects.some(r => u > r[0] && u < r[2] && v > r[1] && v < r[3])) t = 1;
+    for (const c of g.channels) if (Math.hypot(x[i] - c[0], y[j] - c[1]) < c[2]) t = 2;
+    type[j * nx + i] = t;
+  }
+  return { g, nx, ny, xe, ye, x, y, type };
+}
+
+/* Face conductances for one phase. open=true: the part is gone and its place is air. */
+function phase(m, p, open) {
+  const { nx, ny, xe, ye, type, g } = m, n = nx * ny, cap = new Float64Array(n), gx = new Float64Array((nx + 1) * ny), gy = new Float64Array(nx * (ny + 1)), src = new Float64Array(n);
+  const kI = p.kIns * 1e-3, kP = p.kPart * 1e-3, hw = p.hWater * 1e-6, ha = p.hAir * 1e-6, rc = p.contact > 0 ? 1e6 / p.contact : 0, round = Math.PI / 4;
+  const isVoid = t => t === 2 || (open && t === 1), kk = t => t === 1 ? kP : kI;
+  const film = t => t === 2 ? hw * round : (g.circle ? ha * round : ha);     // stair-step circles have 4/pi too much wall
+  const link = (t1, l1, t2, l2, A) => {
+    const a = isVoid(t1), b = isVoid(t2); if (a && b) return 0;
+    if (a) return A / (l2 / kk(t2) + 1 / film(t1)); if (b) return A / (l1 / kk(t1) + 1 / film(t2));
+    return A / (l1 / kk(t1) + l2 / kk(t2) + (t1 !== t2 ? (g.circle ? rc / round : rc) : 0));
+  };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const c = j * nx + i, dx = xe[i + 1] - xe[i], dy = ye[j + 1] - ye[j], t = type[c];
+    cap[c] = isVoid(t) ? 1e9 : (t === 1 ? p.rcPart : p.rcIns) * 1e-9 * dx * dy;
+    if (i) gx[j * (nx + 1) + i] = link(type[c - 1], (xe[i] - xe[i - 1]) / 2, t, dx / 2, dy);
+    if (j) gy[c] = link(type[c - nx], (ye[j] - ye[j - 1]) / 2, t, dy / 2, dx);
+    if (g.cooledX && !isVoid(t)) { const G = dy / (dx / 2 / kk(t) + 1 / hw); if (!i) gx[j * (nx + 1)] = G; if (i === nx - 1) gx[j * (nx + 1) + nx] = G; }
+    if (g.cooledY && !isVoid(t)) { const G = dx / (dy / 2 / kk(t) + 1 / hw); if (!j) gy[c] = G; if (j === ny - 1) gy[c + nx] = G; }
+    if (!i) src[c] += gx[j * (nx + 1)] * p.tWater; if (i === nx - 1) src[c] += gx[j * (nx + 1) + nx] * p.tWater;
+    if (!j) src[c] += gy[c] * p.tWater; if (j === ny - 1) src[c] += gy[c + nx] * p.tWater;
+  }
+  return { cap, gx, gy, src };
+}
+
+/* One Douglas ADI step, u is overwritten. th=1 damps the start-up shock, th=0.5 is second order. */
+function step(m, ph, u, dt, th, w) {
+  const { nx, ny } = m, { cap, gx, gy, src } = ph, n = nx * ny, { c1, d1, ay } = w, a = th * dt;
+  for (let j = 0, c = 0; j < ny; j++) for (let i = 0; i < nx; i++, c++) {
+    const v = u[c], q = j * (nx + 1) + i;
+    const ax = gx[q] * (i ? v - u[c - 1] : v) + gx[q + 1] * (i < nx - 1 ? v - u[c + 1] : v);
+    ay[c] = gy[c] * (j ? v - u[c - nx] : v) + gy[c + nx] * (j < ny - 1 ? v - u[c + nx] : v);
+    d1[c] = cap[c] * v - dt * ((1 - th) * ax + ay[c] - src[c]);
+  }
+  for (let j = 0; j < ny; j++) {                   // implicit in x
+    const o = j * nx, f = j * (nx + 1);
+    for (let i = 0; i < nx; i++) {
+      const c = o + i, lo = i ? a * gx[f + i] : 0, up = i < nx - 1 ? a * gx[f + i + 1] : 0, B = cap[c] + a * (gx[f + i] + gx[f + i + 1]) - (i ? lo * c1[c - 1] : 0);
+      c1[c] = up / B; d1[c] = (d1[c] + (i ? lo * d1[c - 1] : 0)) / B;
+    }
+    for (let i = nx - 2; i >= 0; i--) d1[o + i] += c1[o + i] * d1[o + i + 1];
+  }
+  for (let j = 0, c = 0; j < ny; j++) for (let i = 0; i < nx; i++, c++) {      // implicit in y, all columns together
+    const lo = j ? a * gy[c] : 0, up = j < ny - 1 ? a * gy[c + nx] : 0, B = cap[c] + a * (gy[c] + gy[c + nx]) - (j ? lo * c1[c - nx] : 0);
+    c1[c] = up / B; d1[c] = (cap[c] * d1[c] + a * ay[c] + (j ? lo * d1[c - nx] : 0)) / B;
+  }
+  for (let c = n - nx - 1; c >= 0; c--) d1[c] += c1[c] * d1[c + nx];
+  u.set(d1);
+}
+
+/* Faces between part and insert, to read the cavity-surface temperature on the insert side. */
+function cavityFaces(m, p) {
+  const { nx, ny, xe, ye, x, y, type, g } = m, F = [], kI = p.kIns * 1e-3, kP = p.kPart * 1e-3, rc = p.contact > 0 ? 1e6 / p.contact * (g.circle ? 4 / Math.PI : 1) : 0;
+  const add = (c1, l1, c2, l2) => { const a = type[c1], b = type[c2]; if (a + b !== 1) return; const c = a ? c2 : c1, bin = g.circle ? Math.floor((Math.atan2(y[c / nx | 0] - g.oy - g.circle[1], x[c % nx] - g.ox - g.circle[0]) / Math.PI + 1) * 11.999) : F.length;
+    F.push(a ? [c1, c2, l1 / kP + rc, l2 / kI, bin] : [c2, c1, l2 / kP + rc, l1 / kI, bin]); };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = j * nx + i;
+    if (i) add(c - 1, (xe[i] - xe[i - 1]) / 2, c, (xe[i + 1] - xe[i]) / 2); if (j) add(c - nx, (ye[j] - ye[j - 1]) / 2, c, (ye[j + 1] - ye[j]) / 2); }
+  return F;
+}
+
+/* Repeated shots. Yields {type:'mesh'}, then one {type:'shot'} per shot, then {type:'done'}. A bare yield lets the caller breathe. */
+function* simulate(p, opt = {}) {
+  const m = buildGrid(p, opt.fine || (p.shape === 'plate' && p.layout !== 'channels' ? 2 : 1)), { nx, ny, type } = m, n = nx * ny, cool = phase(m, p, false), open = phase(m, p, true), faces = cavityFaces(m, p);
+  const w = { c1: new Float64Array(n), d1: new Float64Array(n), ay: new Float64Array(n) }, u = new Float64Array(n), old = new Float64Array(n), start = new Float64Array(n);
+  const part = [], ins = []; for (let c = 0; c < n; c++) (type[c] === 1 ? part : type[c] === 0 ? ins : []).push(c);
+  const vol = c => (m.xe[c % nx + 1] - m.xe[c % nx]) * (m.ye[(c / nx | 0) + 1] - m.ye[c / nx | 0]), Vi = ins.reduce((s, c) => s + vol(c), 0);
+  const dt0 = .004 / (opt.fineT || 1), rel = .035 / (opt.fineT || 1), tMax = opt.tMax || 1800, hot = () => { let v = -1e9; for (const c of part) if (u[c] > v) v = u[c]; return v; };
+  const nb = m.g.circle ? 24 : faces.length, sum = new Float64Array(nb), cnt = new Float64Array(nb), ha = p.hAir * 1e-6;
+  for (const f of faces) cnt[f[4]]++;
+  const hottest = T => { sum.fill(0); for (const f of faces) sum[f[4]] += T(f); let v = -1e9; for (let i = 0; i < nb; i++) if (cnt[i] && sum[i] / cnt[i] > v) v = sum[i] / cnt[i]; return v; };
+  const wallT = () => hottest(f => (u[f[0]] * f[3] + u[f[1]] * f[2]) / (f[2] + f[3])), wallOpen = () => hottest(f => (u[f[1]] / f[3] + p.tAir * ha) / (1 / f[3] + ha));
+  const meanIns = () => { let s = 0; for (const c of ins) s += u[c] * vol(c); return s / Vi; };
+  const near = new Int32Array(n).fill(-1), queue = [];
+  for (const c of part) { const i = c % nx, o = [i ? c - 1 : -1, i < nx - 1 ? c + 1 : -1, c - nx, c + nx < n ? c + nx : -1].find(q => q >= 0 && type[q] === 0); if (o !== undefined) { near[c] = o; queue.push(c); } }
+  for (let q = 0; q < queue.length; q++) { const c = queue[q], i = c % nx; for (const o of [i ? c - 1 : -1, i < nx - 1 ? c + 1 : -1, c - nx, c + nx < n ? c + nx : -1]) if (o >= 0 && type[o] === 1 && near[o] < 0) { near[o] = near[c]; queue.push(o); } }
+  const pack = () => { const f = new Uint16Array(n), airy = part.length && u[part[0]] === p.tAir; for (let c = 0; c < n; c++) f[c] = (u[airy && type[c] === 1 ? near[c] : c] - Q0) / QS + .5; return f; };
+  yield { type: 'mesh', nx, ny, x: Float32Array.from(m.x), y: Float32Array.from(m.y), kind: type.slice(), geo: m.g };
+  for (let c = 0; c < n; c++) u[c] = p.tWater;
+  for (let shot = 1; shot <= (opt.shots || 12); shot++) {
+    const ft = [], F = [], ts = [], Tp = [], Tm = []; let t = 0, tc = Infinity, k = 0, last = -1, peak = -1e9, tick = 0;
+    start.set(u); for (const c of part) u[c] = p.tMelt;
+    const keep = (time, force) => { if (!force && time - last < Math.max(.03, .05 * (time - (time > tc ? tc : 0)))) return; last = time; ft.push(time); F.push(pack()); };
+    const T0 = meanIns(); keep(0, true); ts.push(0); Tp.push(p.tMelt); Tm.push(NaN);
+    while (t < tMax) {                               // cooling: until the hottest point of the part is at the ejection temperature
+      const dt = Math.min(Math.max(dt0, rel * t), 2), before = Tp[Tp.length - 1]; old.set(u); step(m, cool, u, dt, k < 6 ? 1 : .5, w); t += dt; k++;
+      const h = hot();
+      if (h <= p.tEject) { const f = (before - p.tEject) / (before - h); for (let c = 0; c < n; c++) u[c] = old[c] + f * (u[c] - old[c]); t += (f - 1) * dt; tc = t; }
+      ts.push(t); Tp.push(hot()); const s = wallT(); Tm.push(s); if (t >= .5 && s > peak) peak = s; keep(t, h <= p.tEject);
+      if (tc < Infinity) break; if (++tick % 40 === 0) yield null;
+    }
+    const mEj = meanIns(), end = tc;
+    if (tc < Infinity && p.tOpen > 0) {              // mold open: no part, air on the cavity walls
+      for (const c of part) u[c] = p.tAir; let q = 0; k = 0;
+      while (q < p.tOpen - 1e-9) {
+        const dt = Math.min(Math.max(dt0 * 2, rel * q), 2, p.tOpen - q); step(m, open, u, dt, k < 6 ? 1 : .5, w); q += dt; k++; t = tc + q;
+        ts.push(t); Tp.push(NaN); Tm.push(wallOpen()); keep(t, q >= p.tOpen - 1e-9); if (++tick % 40 === 0) yield null;
+      }
+    }
+    const all = new Uint16Array(n * F.length); F.forEach((f, i) => all.set(f, i * n));
+    let d = 0; for (const c of ins) d = Math.max(d, Math.abs(u[c] - start[c]));
+    const settled = shot > 1 && d < .05;
+    yield { type: 'shot', shot, tc, length: t, peak, startMean: T0, ejectMean: mEj, wallNext: Tm[Tm.length - 1], ft: Float32Array.from(ft), F: all, ts: Float32Array.from(ts), Tp: Float32Array.from(Tp), Tm: Float32Array.from(Tm), settled };
+    if (tc === Infinity || settled) { yield { type: 'done', settled, stuck: tc === Infinity }; return; }
+  }
+  yield { type: 'done', settled: false, stuck: false };
+}
+
+/* Runs one job at a time in small slices; a newer job cancels the older one. */
+function runner(post, slice) {
+  let current = 0;
+  return async ({ token, p, shots }) => {
+    const me = ++current; let t0 = performance.now();
+    for (const r of simulate(p, { shots })) {
+      if (r) { r.token = token; post(r); }
+      if (performance.now() - t0 > slice) { await new Promise(f => setTimeout(f, 0)); if (me !== current) return; t0 = performance.now(); }
+    }
+  };
+}
+if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
+  const run = runner(r => self.postMessage(r, r.type === 'shot' ? [r.ft.buffer, r.F.buffer, r.ts.buffer, r.Tp.buffer, r.Tm.buffer] : []), 14);
+  self.onmessage = e => run(e.data);
+}
+</script>
+<script>
+'use strict';
+{
+const $ = id => document.getElementById(id), SIDES = ['A', 'B'];
+
+/* ---------- materials and starting values (the report's baseline) ---------- */
+const INS = {
+  p20: { name: 'P20 steel', k: 34, rho: 7850, cp: 460, lim: null },
+  al: { name: 'Aluminium 7075', k: 130, rho: 2810, cp: 960, lim: null },
+  dabs: { name: 'ABS insert', label: 'ABS insert (Digital ABS)', k: .22, rho: 1175, cp: 1500, lim: 68 },
+  resin: { name: 'Filled resin', label: 'Filled resin', k: .8, rho: 1500, cp: 1200, lim: 142 },
+  custom: { name: 'Custom insert' }
+};
+const PLA = {
+  abs: { name: 'ABS', k: .17, rho: 1000, cp: 1800, melt: 230, eject: 85 },
+  pp: { name: 'Polypropylene (PP)', k: .19, rho: 850, cp: 3300, melt: 230, eject: 90 },     // cp includes the heat of crystallisation
+  pc: { name: 'Polycarbonate (PC)', k: .2, rho: 1150, cp: 1650, melt: 300, eject: 130 },
+  custom: { name: 'Custom plastic' }
+};
+const SHAPES = {
+  plate: ['Flat plate', 'The report\'s case. Heat can only leave straight up and down.'],
+  pad: ['Thick spot', 'The middle is twice as thick. It cools last and sets the time for the whole part.'],
+  rib: ['Rib', 'Watch the ring. In steel the last hot spot is where the rib meets the wall. In an ABS insert it slides down the rib.'],
+  box: ['Box', 'The core inside the box has hot plastic on three sides. In an ABS insert it ends up hotter than the part.'],
+  bar: ['Round bar', 'No thin direction to escape through, so even steel has to wait for the centre.']
+};
+const mat = (s, m) => ({ ['mat' + s]: m, ['k' + s]: INS[m].k, ['rho' + s]: INS[m].rho, ['cp' + s]: INS[m].cp, ['lim' + s]: INS[m].lim });
+const BASE = { shape: 'plate', wall: 2, plastic: 'abs', kP: .17, rhoP: 1000, cpP: 1800, insert: 5, tWater: 50, layout: 'face', tMelt: 230, tEject: 85, tOpen: 10,
+  hWater: 2000, hAir: 10, tAir: 25, perfect: true, contact: 2500, shots: 3, ...mat('A', 'p20'), ...mat('B', 'dabs') };
+const S = { ...BASE };
+
+/* ---------- sliders: group, label, unit, min, max, step, hint ---------- */
+const ROWS = {
+  wall: ['gPart', 'Wall thickness', 'mm', 1, 4, .1], insert: ['gMold', 'Insert thickness', 'mm', 2, 20, .5, 'From the cavity to the cooling water'], tWater: ['gMold', 'Water temperature', '°C', 10, 90, 1],
+  tMelt: ['gCycle', 'Melt temperature', '°C', 160, 340, 5], tEject: ['gCycle', 'Ejection temperature', '°C', 40, 160, 1, 'The part leaves when its hottest point is this cool'], tOpen: ['gCycle', 'Mold open time', 's', 0, 120, 1],
+  hWater: ['gHeat', 'Insert to water', 'W/m²K', 50, 20000, 0], hAir: ['gHeat', 'Insert to air, mold open', 'W/m²K', 5, 250, 0], tAir: ['gHeat', 'Air temperature', '°C', 0, 60, 1], contact: ['gContact', 'Contact conductance', 'W/m²K', 200, 20000, 0],
+  kP: ['gPl', 'Conductivity', 'W/m·K', .05, 1, .01], rhoP: ['gPl', 'Density', 'kg/m³', 700, 1800, 10], cpP: ['gPl', 'Specific heat', 'J/kg·K', 800, 4000, 50],
+  shots: ['gTime', 'Shots shown', '', 1, 8, 1]
+};
+for (const s of SIDES) Object.assign(ROWS, { ['k' + s]: ['g' + s, 'Conductivity', 'W/m·K', .1, 400, 0], ['rho' + s]: ['g' + s, 'Density', 'kg/m³', 900, 9000, 10], ['cp' + s]: ['g' + s, 'Specific heat', 'J/kg·K', 300, 3000, 10],
+  ['lim' + s]: ['g' + s, 'Softens at (HDT)', '°C', 40, 250, 1] });
+const isLog = r => r[5] === 0, sig = v => +v.toPrecision(v < 1 ? 2 : 3), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const pos = (r, v) => isLog(r) ? Math.log(v / r[3]) / Math.log(r[4] / r[3]) : (v - r[3]) / (r[4] - r[3]);
+const factor = id => id === 'wall' && S.shape === 'bar' ? 3 : 1;          // the bar is entered as a diameter, 3 walls thick
+
+for (const [id, r] of Object.entries(ROWS)) $(r[0]).insertAdjacentHTML('beforeend', `<div class="row" id="r-${id}"><label for="n-${id}">${r[1]}</label><span class="val"><input type="number" id="n-${id}" step="any" inputmode="decimal"><i>${r[2]}</i></span>
+  <input type="range" id="s-${id}" aria-label="${r[1]}" ${isLog(r) ? 'min="0" max="1000" step="1"' : `min="${r[3]}" max="${r[4]}" step="${r[5]}"`}>${r[6] ? `<p>${r[6]}</p>` : ''}</div>`);
+for (const s of SIDES) $('mat' + s).innerHTML = Object.entries(INS).map(([k, m]) => `<option value="${k}">${m.label || m.name}</option>`).join('');
+$('plastic').innerHTML = Object.entries(PLA).map(([k, m]) => `<option value="${k}">${m.name}</option>`).join('');
+const icon = (name, w) => { const g = partShape(name, w); return `<svg viewBox="-.3 -.3 ${g.w + .6} ${g.h + .6}" aria-hidden="true"><path d="M${g.outline.map(q => q.map(v => v.toFixed(2)).join(' ')).join('L')}Z"/></svg>`; };
+$('shapes').innerHTML = Object.entries(SHAPES).map(([k, [n]]) => `<button data-v="${k}" id="sh-${k}">${icon(k, k === 'bar' ? 4 : 3)}${n}</button>`).join('');
+
+function paintPanel() {
+  for (const [id, r] of Object.entries(ROWS)) {
+    const v = S[id], row = $('r-' + id), sl = $('s-' + id), nu = $('n-' + id); row.hidden = v === null; if (v === null) continue;
+    if (document.activeElement !== nu) nu.value = +(v * factor(id)).toFixed(3);
+    sl.value = isLog(r) ? 1000 * pos(r, v) : v; sl.style.setProperty('--v', pos(r, v)); sl.style.setProperty('--b', clamp(pos(r, BASE[id] ?? (id[0] === 'l' ? 68 : r[3])), 0, 1));
+    sl.setAttribute('aria-valuetext', `${+(v * factor(id)).toFixed(3)} ${r[2]}`);
+  }
+  $('r-wall').querySelector('label').textContent = S.shape === 'bar' ? 'Bar diameter' : S.shape === 'pad' ? 'Wall thickness, thin part' : 'Wall thickness';
+  for (const b of $('shapes').children) b.setAttribute('aria-pressed', b.dataset.v === S.shape);
+  $('shapeNote').textContent = SHAPES[S.shape][1];
+  for (const b of $('layout').children) b.setAttribute('aria-pressed', b.dataset.v === S.layout);
+  for (const b of $('air').children) b.setAttribute('aria-pressed', +b.dataset.v === S.hAir);
+  $('plastic').value = S.plastic; $('perfect').checked = S.perfect; $('gContact').hidden = S.perfect;
+  for (const s of SIDES) { $('mat' + s).value = S['mat' + s]; $('h' + s).textContent = `${s === 'A' ? 'Left' : 'Right'} insert: ${INS[S['mat' + s]].name}`; }
+  $('hPl').textContent = `Plastic: ${PLA[S.plastic].name}`;
+  $('reset').disabled = Object.keys(BASE).every(k => S[k] === BASE[k]);
+}
+function set(change) {
+  Object.assign(S, change);
+  for (const id of Object.keys(change)) { if (/^(k|rho|cp)[AB]$/.test(id) && !('mat' + id.at(-1) in change)) S['mat' + id.at(-1)] = 'custom'; if (/^(k|rho|cp)P$/.test(id) && !('plastic' in change)) S.plastic = 'custom'; }
+  paintPanel(); paintScale(); solve(); ui = true;
+}
+for (const [id, r] of Object.entries(ROWS)) {
+  $('s-' + id).addEventListener('input', e => set({ [id]: isLog(r) ? sig(r[3] * (r[4] / r[3]) ** (e.target.value / 1000)) : +e.target.value }));
+  const typed = e => { const v = parseFloat(e.target.value) / factor(id); if (Number.isFinite(v)) set({ [id]: clamp(v, r[3], r[4]) }); };
+  $('n-' + id).addEventListener('change', e => { typed(e); e.target.blur(); paintPanel(); }); $('n-' + id).addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+}
+$('shapes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set({ shape: b.dataset.v }); });
+$('layout').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set({ layout: b.dataset.v }); });
+$('air').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set({ hAir: +b.dataset.v }); });
+$('perfect').addEventListener('change', e => set({ perfect: e.target.checked }));
+$('plastic').addEventListener('change', e => { const m = PLA[e.target.value]; set(m.k ? { plastic: e.target.value, kP: m.k, rhoP: m.rho, cpP: m.cp, tMelt: m.melt, tEject: m.eject } : { plastic: 'custom' }); });
+for (const s of SIDES) $('mat' + s).addEventListener('change', e => set(INS[e.target.value].k ? mat(s, e.target.value) : { ['mat' + s]: 'custom' }));
+$('reset').addEventListener('click', () => set({ ...BASE }));
+
+/* ---------- the two molds and their solver ---------- */
+const M = {}; let ui = true, dirty = true;
+const params = s => ({ shape: S.shape, wall: S.wall, insert: S.insert, layout: S.layout, tWater: S.tWater, tMelt: S.tMelt, tEject: S.tEject, tOpen: S.tOpen, hWater: S.hWater, hAir: S.hAir, tAir: S.tAir,
+  contact: S.perfect ? 0 : S.contact, kPart: S.kP, rcPart: S.rhoP * S.cpP, kIns: S['k' + s], rcIns: S['rho' + s] * S['cp' + s] });
+function receive(m, r) {
+  if (r.token !== m.token) return;
+  if (r.type === 'mesh') m.next = { mesh: r, shots: [], p: m.sent, done: false };
+  else if (r.type === 'shot') {
+    r.stuck = !Number.isFinite(r.tc); r.eject = r.ft.findLastIndex(t => t <= r.tc + 1e-3); m.next.shots.push(r); ui = dirty = true;
+    if (m.next.shots.length === 1) { m.view = m.next; prepare(m); m.busy = false; if (m.again) { m.again = false; send(m); } }
+  } else { m.next.done = true; ui = true; }
+}
+function engine(m) {
+  const local = () => runner(r => receive(m, r), 7);
+  try {
+    const w = new Worker(URL.createObjectURL(new Blob([$('sim').textContent], { type: 'text/javascript' })));
+    w.onmessage = e => receive(m, e.data); w.onerror = () => { w.terminate(); m.run = local(); send(m); };
+    return job => w.postMessage(job);
+  } catch { return local(); }
+}
+function send(m) { m.sent = params(m.id); m.key = JSON.stringify(m.sent); m.token++; m.busy = true; m.run({ token: m.token, p: m.sent, shots: 12 }); }
+function solve() { for (const s of SIDES) { const m = M[s]; if (JSON.stringify(params(s)) === m.key) continue; if (m.busy) m.again = true; else send(m); } }
+
+/* where time t falls: shot number, time inside the shot. After warm-up every shot repeats the last one. */
+function at(v, t) {
+  let a = 0; const L = v.shots; for (let i = 0; i < L.length; i++) { if (t < a + L[i].length - 1e-6 || L[i].stuck) return { shot: L[i], n: i + 1, local: Math.min(t - a, L[i].length), from: a }; a += L[i].length; }
+  const z = L[L.length - 1], j = Math.floor((t - a) / z.length + 1e-9); return { shot: z, n: L.length + j + 1, local: Math.max(0, t - a - j * z.length), from: a + j * z.length };
+}
+function span(m) { const L = m.view.shots; if (L[0].stuck) return 180; let a = 0; for (let i = 0; i < S.shots; i++) { const q = L[Math.min(i, L.length - 1)]; a += q.stuck ? 180 : q.length; } return a; }
+const curve = (shot, arr, t) => { const x = shot.ts; let a = 0, b = x.length - 1; if (t >= x[b]) return arr[b]; while (b - a > 1) { const c = (a + b) >> 1; if (x[c] <= t) a = c; else b = c; } const f = (t - x[a]) / (x[b] - x[a]), u = arr[a], w = arr[b]; return Number.isNaN(u) ? w : Number.isNaN(w) ? u : u + f * (w - u); };
+
+/* ---------- time ---------- */
+const SPEEDS = [.25, .5, 1, 2, 4, 8, 16, 32], RATE = { slow: .25, same: 1, fast: 4 };
+let playing = false, started = false, ended = false, shared = 0, drag = null;
+const speed = () => SPEEDS[+$('speed').value], clock = m => m.mode === 'same' ? shared : m.t, times = v => `${v}×`;
+const range = m => { if (m.mode !== 'same') return span(m); return Math.max(...SIDES.map(s => M[s]).filter(q => q.mode === 'same' && q.view).map(span)); };
+function setClock(m, t) { begin(); ended = false; paintPlay(); if (m.mode === 'same') shared = t; else m.t = t; dirty = true; }
+function advance(dt) {
+  const same = SIDES.map(s => M[s]).filter(m => m.mode === 'same' && m.view);
+  if (!(drag && drag.mode === 'same')) { shared += dt * speed(); if (same.length && shared >= range(same[0])) shared = range(same[0]) * .99999; }
+  for (const s of SIDES) { const m = M[s]; if (m.mode === 'same' || drag === m || !m.view) continue; m.t += dt * speed() * RATE[m.mode]; if (m.t >= span(m)) m.t = span(m) * .99999; }
+  if (!drag && SIDES.every(s => M[s].view && clock(M[s]) >= range(M[s]) * .9999)) { playing = false; ended = true; paintPlay(); }
+}
+function paintPlay() { const s = playing ? 'Pause' : ended ? 'Run again' : started ? 'Continue' : 'Start'; $('playText').textContent = s; $('playIcon').setAttribute('d', playing ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 3l12 7-12 7z'); $('keep').disabled = !started; }
+function begin() { if (!started) { started = true; ui = true; } }                 // results stay hidden until the first run
+function rewind() { shared = 0; for (const s of SIDES) M[s].t = 0; ended = false; dirty = true; }
+function toggle() { if ($('play').disabled) return; if (ended) rewind(); begin(); playing = !playing; paintPlay(); }
+function paintSpeed() { const v = speed(); $('speedText').innerHTML = `${times(v)}<small>${v === 1 ? 'real time' : v < 1 ? 'slow motion' : 'fast forward'}</small>`; $('speed').setAttribute('aria-valuetext', times(v)); dirty = true; }
+$('play').addEventListener('click', toggle); $('speed').addEventListener('input', paintSpeed);
+$('restart').addEventListener('click', () => { rewind(); paintPlay(); });
+for (const s of SIDES) for (const k of ['slow', 'same', 'fast']) $(k + s).addEventListener('change', () => { const m = M[s]; m.t = clock(m); m.mode = k; ended = false; paintPlay(); if (k !== 'same' && m.view) m.t %= span(m); ui = dirty = true; });
+addEventListener('keydown', e => { if (e.code === 'Space' && !/^(INPUT|SELECT|BUTTON|SUMMARY)$/.test(document.activeElement.tagName)) { e.preventDefault(); toggle(); } });
+
+/* ---------- colours: light grey = cold, orange to dark red = hot ---------- */
+const RAMP = [[0, 0xf4, 0xf4, 0xf4], [.14, 0xf6, 0xe4, 0xd6], [.33, 0xf4, 0xbb, 0x8f], [.53, 0xe6, 0x7a, 0x3c], [.74, 0xb9, 0x38, 0x1a], [.9, 0x70, 0x15, 0x0a], [1, 0x2f, 0x06, 0x03]];
+const LUT = new Uint32Array(1024); for (let i = 0; i < 1024; i++) { const f = i / 1023; let q = 0; while (q < RAMP.length - 2 && f > RAMP[q + 1][0]) q++; const a = RAMP[q], b = RAMP[q + 1], w = (f - a[0]) / (b[0] - a[0]), c = j => Math.round(a[j] + w * (b[j] - a[j])); LUT[i] = (255 << 24 | c(3) << 16 | c(2) << 8 | c(1)) >>> 0; }
+const cold = () => Math.min(S.tWater, S.tEject) - 8, FONT = 'Inter,"Segoe UI",system-ui,sans-serif', AIR = '#fff', BASEC = '#dedede', WELL = '#f2f2f2', INKY = '#111', WATER = '#cfe2ee', HOTLINE = '#c8401c', LIMIT = '#8c8c8c';
+function paintScale() {
+  const a = cold(), f = t => clamp((t - a) / (S.tMelt - a), 0, 1), stops = RAMP.map(([p, r, g, b]) => `rgb(${r} ${g} ${b}) ${p * 100}%`).join();
+  const marks = [[S.tMelt, 'melt'], [S.tWater, 'water']]; if (f(S.tEject) - f(S.tWater) > (innerWidth <= 620 ? .36 : .1) && f(S.tEject) < .9) marks.push([S.tEject, 'eject']);
+  $('scale').innerHTML = `<i style="background:linear-gradient(${innerWidth <= 620 ? 'to right' : 'to top'},${stops})"></i><div>${marks.map(([t, n]) => `<span style="--p:${f(t)}">${t} °C<b>${n}</b></span>`).join('')}</div>`;
+}
+
+/* ---------- the picture ---------- */
+const poly = (pts, close) => { const p = new Path2D(); pts.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); if (close) p.closePath(); return p; };
+const locate = (e, v) => { let i = 0; while (i < e.length - 2 && e[i + 1] <= v) i++; return [i, clamp((v - e[i]) / (e[i + 1] - e[i]), 0, 1)]; };
+function prepare(m) {
+  const v = m.view, { nx, ny, x, y, kind, geo: g } = v.mesh, res = Math.min(11, Math.sqrt(46000 / (g.W * g.H))), rw = Math.ceil(g.W * res / 2) * 2 + 1, rh = Math.ceil(g.H * res);
+  const cx = Array.from({ length: rw }, (_, i) => locate(x, (i + .5) / rw * g.W)), cy = Array.from({ length: rh }, (_, j) => locate(y, (j + .5) / rh * g.H));
+  Object.assign(v, { rw, rh, ix: Int32Array.from(cx, q => q[0]), wx: Float32Array.from(cx, q => q[1]), iy: Int32Array.from(cy, q => q[0]), wy: Float32Array.from(cy, q => q[1]), cur: new Float32Array(nx * ny), tex: new Float32Array(rw * rh), solid: new Uint8Array(rw * rh) });
+  for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) v.solid[j * rw + i] = kind[(v.iy[j] + (v.wy[j] > .5)) * nx + v.ix[i] + (v.wx[i] > .5)] === 0;
+  for (const c of [m.off, m.offPart]) { c.width = rw; c.height = rh; } m.img = new ImageData(rw, rh); m.pix = new Uint32Array(m.img.data.buffer); m.partOf = null;
+  const o = q => q.map(([a, b]) => [a + g.ox, b + g.oy]), e = g.cut ? .06 : 0, W = g.W, last = q => q[q.length - 1], wide = q => g.cut ? [[-e, q[0][1]], ...q.slice(1, -1), [W + e, last(q)[1]]] : q, over = wide(o(g.over)), under = wide(o(g.under));
+  v.path = { over: poly(over), under: poly(under), part: poly(o(g.outline).map(([a, b]) => g.cut && a < 1e-6 ? [-e, b] : g.cut && a > W - 1e-6 ? [W + e, b] : [a, b]), true), up: poly([[-e, 0], [W + e, 0], ...(g.cut ? [] : [[W, last(over)[1]]]), ...[...over].reverse(), ...(g.cut ? [] : [[0, over[0][1]]])], true), low: poly([...(g.cut ? [] : [[0, under[0][1]]]), ...under, ...(g.cut ? [] : [[W, last(under)[1]]]), [W + e, g.H], [-e, g.H]], true) };
+  v.split = under[0][1]; v.partCells = []; kind.forEach((q, c) => { if (q === 1) v.partCells.push(c); });
+}
+function cells(v, shot, local, only) {                         // stored frame, interpolated in time, into v.cur
+  const n = v.cur.length, F = shot.F, x = shot.ft; let a = 0, b = x.length - 1;
+  if (only !== undefined) a = b = only; else if (local >= x[b]) a = b; else while (b - a > 1) { const c = (a + b) >> 1; if (x[c] <= local) a = c; else b = c; }
+  const f = a === b ? 0 : (local - x[a]) / (x[b] - x[a]), A = a * n, B = b * n, s = QS * (1 - f), t = QS * f; for (let c = 0; c < n; c++) v.cur[c] = Q0 + s * F[A + c] + t * F[B + c];
+}
+function paint(m, canvas) {                                    // v.cur -> smooth colour image
+  const v = m.view, { rw, rh, ix, wx, iy, wy, cur, tex } = v, nx = v.mesh.nx, a = cold(), g = 1023 / (S.tMelt - a), pix = m.pix;
+  for (let j = 0, q = 0; j < rh; j++) { const r = iy[j] * nx, f = wy[j]; for (let i = 0; i < rw; i++, q++) {
+    const c = r + ix[i], w = wx[i], t = (1 - f) * ((1 - w) * cur[c] + w * cur[c + 1]) + f * ((1 - w) * cur[c + nx] + w * cur[c + nx + 1]); tex[q] = t;
+    let l = (t - a) * g; pix[q] = LUT[l < 0 ? 0 : l > 1023 ? 1023 : l | 0]; } }
+  canvas.getContext('2d').putImageData(m.img, 0, 0);
+}
+function contour(v, T) {                                       // marching squares inside the insert, segments joined into lines
+  const { rw, rh, tex, solid } = v, g = v.mesh.geo, sx = g.W / (rw - 1), sy = g.H / rh, d = 2, ends = new Map(), segs = [];
+  for (let j = 0; j + d < rh; j += d) for (let i = 0; i + d < rw; i += d) {
+    const q = [j * rw + i, j * rw + i + d, (j + d) * rw + i + d, (j + d) * rw + i]; if (!(solid[q[0]] && solid[q[1]] && solid[q[2]] && solid[q[3]])) continue;
+    const a = tex[q[0]] > T, b = tex[q[1]] > T, e = tex[q[2]] > T, f = tex[q[3]] > T; if (a === b && b === e && e === f) continue;
+    const mid = (u, w) => (T - tex[u]) / (tex[w] - tex[u]), hit = [];
+    if (a !== b) hit.push([`h${i},${j}`, i + d * mid(q[0], q[1]), j]); if (b !== e) hit.push([`v${i + d},${j}`, i + d, j + d * mid(q[1], q[2])]);
+    if (f !== e) hit.push([`h${i},${j + d}`, i + d * mid(q[3], q[2]), j + d]); if (a !== f) hit.push([`v${i},${j}`, i, j + d * mid(q[0], q[3])]);
+    for (let n = 0; n + 1 < hit.length; n += 2) { const s = { p: [hit[n], hit[n + 1]], used: false }; segs.push(s); for (const h of s.p) (ends.get(h[0]) || ends.set(h[0], []).get(h[0])).push(s); }
+  }
+  if (!segs.length) return null;
+  const path = new Path2D(), walk = (s, k) => { const pts = []; for (;;) { const h = s.p[k]; pts.push(h); const o = (ends.get(h[0]) || []).find(q => !q.used); if (!o) return pts; o.used = true; k = o.p[0][0] === h[0] ? 1 : 0; s = o; } };
+  for (const s of segs) if (!s.used) { s.used = true; const f = walk(s, 1), r = walk(s, 0); [...r.reverse(), ...f].forEach(([, x, y], i) => i ? path.lineTo(x * sx, (y + .5) * sy) : path.moveTo(x * sx, (y + .5) * sy)); }
+  return path;
+}
+function tag(c, s, x, y, align = 'left', size = 14) {           // word on a white plate, readable on every temperature
+  c.font = `600 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const w = c.measureText(s).width, l = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
+  c.fillStyle = 'rgba(255,255,255,.88)'; c.beginPath(); c.roundRect(l - 4, y - size / 2 - 3, w + 8, size + 5, 3); c.fill(); c.fillStyle = INKY; c.fillText(s, l, y);
+}
+function readout(c, s, x, y, right) {                           // number on a dark plate, starts at x (or ends there)
+  c.font = `600 14px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const w = c.measureText(s).width + 12, l = right ? x - w : x; c.fillStyle = 'rgba(17,17,17,.9)'; c.beginPath(); c.roundRect(l, y - 11, w, 22, 3); c.fill(); c.fillStyle = '#fff'; c.fillText(s, l + 6, y + 1);
+}
+const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), GAP = 1.7, BAND = 19;
+let probe = null, flow = 0;
+function view(m) {                                             // scale and opening of the mold at this moment
+  const v = m.view, g = v.mesh.geo, w = at(v, clock(m)), cool = w.local < w.shot.tc, u = cool ? 0 : (w.local - w.shot.tc) / Math.max(1e-6, w.shot.length - w.shot.tc), band = g.cooledY ? BAND : 5;
+  const k = Math.min((m.h - 2 * band - 4) / (g.H + 2 * GAP), g.cut ? m.w / g.see : (m.w - 2 * band - 6) / g.W);
+  return { ...w, g, k, band, cool, gap: cool ? 0 : GAP * ease(u / .13) * ease((1 - u) / .13), fade: cool ? 1 : 1 - ease((u - .12) / .2) };
+}
+function draw(m) {
+  if (!m.view || !m.w) return;
+  const v = m.view, c = m.ctx, z = view(m), { g, k, band, gap, cool, shot, local } = z, P = v.path, W = m.w, H = m.h, X = W / 2, Y = H / 2, lim = S['lim' + m.id], px = 1 / k;
+  cells(v, shot, local); let hot = null;
+  if (cool) { let best = -1e9; const { nx, x, y } = v.mesh; for (const q of v.partCells) { const s = v.cur[q] - .004 * Math.abs(x[q % nx] - g.W / 2) - .004 * Math.abs(y[q / nx | 0] - g.oy - g.h / 2); if (s > best) { best = s; hot = [x[q % nx], y[q / nx | 0], v.cur[q]]; } } }
+  paint(m, m.off); const soft = lim !== null && contour(v, lim);
+  if (!cool && z.fade > 0 && m.partOf !== shot) { cells(v, shot, 0, shot.eject); paint(m, m.offPart); cells(v, shot, local); m.partOf = shot; }
+  c.setTransform(m.dpr, 0, 0, m.dpr, 0, 0); c.fillStyle = AIR; c.fillRect(0, 0, W, H);
+  const top = Y - (g.H / 2 + gap) * k, bottom = Y + (g.H / 2 + gap) * k, split = Y + (v.split - g.H / 2) * k;
+  c.fillStyle = BASEC; if (g.cut) { c.fillRect(0, 0, W, top); c.fillRect(0, bottom, W, H - bottom); } else { c.fillRect(0, 0, W, split - gap * k); c.fillRect(0, split + gap * k, W, H); }
+  const water = pts => { const p = poly(pts); c.lineCap = 'butt'; c.lineJoin = 'miter'; c.lineWidth = band; c.strokeStyle = WATER; c.stroke(p); c.lineWidth = 2; c.strokeStyle = 'rgba(120,160,185,.8)'; c.setLineDash([16, 30]); c.lineDashOffset = -flow; c.stroke(p); c.setLineDash([]); };
+  if (g.cooledY) {
+    const b = band / 2, l = X - g.W / 2 * k - b, r = X + g.W / 2 * k + b;
+    water(g.cut ? [[0, top - b], [W, top - b]] : [[l, split - gap * k], [l, top - b], [r, top - b], [r, split - gap * k]]); water(g.cut ? [[0, bottom + b], [W, bottom + b]] : [[l, split + gap * k], [l, bottom + b], [r, bottom + b], [r, split + gap * k]]);
+  }
+  const tiles = g.cut ? Math.ceil(W / 2 / (g.W * k) - .5) : 0; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  for (let n = -tiles; n <= tiles; n++) {                      // a wide part continues as mirror images on both sides
+    c.save(); c.translate(X + n * g.W * k, Y); c.scale(n % 2 ? -k : k, k); c.translate(-g.W / 2, -g.H / 2);
+    for (const [path, wall, dy, up] of [[P.up, P.over, -gap, true], [P.low, P.under, gap, false]]) {
+      c.save(); c.translate(0, dy); c.save(); c.clip(path); c.drawImage(m.off, 0, 0, v.rw, v.rh, -.06, 0, g.W + .12, g.H);
+      if (soft) { c.lineWidth = 1.6 * px; c.strokeStyle = INKY; c.setLineDash([6 * px, 4 * px]); c.stroke(soft); c.setLineDash([]); } c.restore();
+      c.fillStyle = WATER; c.strokeStyle = INKY; c.lineWidth = 1.2 * px; for (const [x, y, r] of g.channels) if ((y < v.split) === up) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.stroke(); }
+      if (!g.cut) c.stroke(path); c.stroke(wall); c.restore();
+    }
+    if (cool) { c.save(); c.clip(P.part); c.drawImage(m.off, 0, 0, v.rw, v.rh, -.06, 0, g.W + .12, g.H); c.restore(); c.strokeStyle = INKY; c.lineWidth = 1.2 * px; c.stroke(P.over); c.stroke(P.under); }
+    else if (z.fade > 0) { c.save(); c.globalAlpha = z.fade; c.clip(P.part); c.drawImage(m.offPart, 0, 0, v.rw, v.rh, -.06, 0, g.W + .12, g.H); c.restore(); }
+    c.restore();
+  }
+  /* labels in place */
+  const sx = x => X + (x - g.W / 2) * k, sy = y => Y + (y - g.H / 2) * k, left = g.cut ? 10 : sx(0) + 8;
+  if (g.cooledY) { c.font = `600 14px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; const s = `Water ${S.tWater} °C`, w = c.measureText(s).width + 16; c.fillStyle = WATER; c.fillRect(X - w / 2, top - band / 2 - 4, w, 8); c.fillStyle = INKY; c.fillText(s, X, top - band / 2 + 1); }
+  else for (const [x, y, r] of g.channels) if (r * k > 13) { c.font = `600 ${r * k > 18 ? 14 : 13}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INKY; for (let n = -tiles; n <= tiles; n++) c.fillText(`${S.tWater}°`, sx(n % 2 ? g.W - x : x) + n * g.W * k + 2, sy(y) + (y < v.split ? -gap : gap) * k + 1); }
+  if (g.oy * k > 24) tag(c, 'Insert', left, sy(g.cooledY ? g.oy / 2 : g.oy - Math.min(S.insert, 3) / 2) - gap * k);
+  if (cool && S.wall * k > 13) {                               // 'Plastic' goes to the first spot that the hot-spot label leaves free
+    const y = sy(g.oy + S.wall / 2), spots = g.circle ? [[sx(g.W / 2), sy(g.oy + g.h) + 13, 'center']] : g.cut ? [[10, y, 'left']] : [[sx(g.ox) + 6, y, 'left'], [sx(g.ox + g.w) - 6, y, 'right'], [sx(g.ox) - 7, sy(g.oy + g.h - 1.2), 'right']];
+    const free = ([x, q, al]) => !hot || Math.abs(q - sy(hot[1])) > 16 || (al === 'right' ? x < sx(hot[0]) - 8 || x - 48 > sx(hot[0]) + 66 : x > sx(hot[0]) + 66 || x + 48 < sx(hot[0]) - 8), p = spots.find(free);
+    if (p) tag(c, 'Plastic', ...p);
+  }
+  if (hot) { const x = sx(hot[0]), y = sy(hot[1]); for (const [lw, col] of [[5, INKY], [2.2, '#fff']]) { c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); c.arc(x, y, 6, 0, 7); c.stroke(); } readout(c, `${hot[2].toFixed(0)} °C`, x + 10, y); }
+  if (probe) probeMark(m, z, sx, sy);
+}
+function probeMark(m, z, sx, sy) {
+  const v = m.view, g = z.g, { x, y } = probe; if (x < 0 || x > g.W || y < 0 || y > g.H) return;
+  const i = clamp(Math.floor(x / g.W * v.rw), 0, v.rw - 1), j = clamp(Math.floor(y / g.H * v.rh), 0, v.rh - 1), ch = g.channels.some(c => Math.hypot(x - c[0], y - c[1]) < c[2]);
+  const inPart = g.rects ? g.rects.some(r => x - g.ox > r[0] && x - g.ox < r[2] && y - g.oy > r[1] && y - g.oy < r[3]) : g.circle && Math.hypot(x - g.ox - g.circle[0], y - g.oy - g.circle[1]) < g.circle[2];
+  const s = ch ? `Water ${S.tWater} °C` : inPart && !z.cool ? 'Empty cavity' : `${inPart ? 'Plastic' : 'Insert'} ${v.tex[j * v.rw + i].toFixed(0)} °C`, X = sx(x), Y = sy(y) + (inPart ? 0 : y < v.split ? -z.gap : z.gap) * z.k, c = m.ctx;
+  for (const [lw, col] of [[4, INKY], [1.6, '#fff']]) { c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); c.moveTo(X - 9, Y); c.lineTo(X + 9, Y); c.moveTo(X, Y - 9); c.lineTo(X, Y + 9); c.stroke(); }
+  const right = X < m.w - 130; readout(c, s, X + (right ? 10 : -10), Y > 28 ? Y - 17 : Y + 18, !right);
+}
+
+/* ---------- the time charts ---------- */
+const nice = r => [1, 2, 5, 10, 20, 30, 60, 120, 300, 600].find(q => r / q <= 6) || 1200;
+function chart(m) {                                            // static layer, redrawn when data or size change
+  if (!m.view || !m.cw) return; const c = m.bg.getContext('2d'), W = m.cw, H = m.ch, R = range(m), l = 36, r = 4, t = 8, b = 22, lo = Math.min(S.tWater, S.tAir) - 5, hi = S.tMelt + 8, lim = S['lim' + m.id];
+  m.bg.width = W * m.dpr; m.bg.height = H * m.dpr; c.setTransform(m.dpr, 0, 0, m.dpr, 0, 0); m.ax = { l, w: W - l - r, R, y: q => t + (H - t - b) * (hi - q) / (hi - lo), x: q => l + (W - l - r) * q / R }; const { x, y } = m.ax;
+  c.fillStyle = WELL; c.fillRect(l, t, W - l - r, H - t - b); c.save(); c.beginPath(); c.rect(l, t, W - l - r, H - t - b); c.clip();
+  const list = []; for (let q = 0; q < R - 1e-6 && list.length < 400;) { const w = at(m.view, q + 1e-4); list.push(w); if (w.shot.stuck) break; q = w.from + w.shot.length; }
+  c.fillStyle = '#fff'; for (const w of list) if (!w.shot.stuck) c.fillRect(x(w.from + w.shot.tc), t, x(w.from + w.shot.length) - x(w.from + w.shot.tc), H);
+  c.strokeStyle = 'rgba(0,0,0,.1)'; c.lineWidth = 1; for (let q = 50; q < hi; q += 50) { c.beginPath(); c.moveTo(l, y(q)); c.lineTo(W, y(q)); c.stroke(); }
+  const line = (c, key, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; for (const { shot, from } of list) { c.beginPath(); let on = false, px = -9; shot[key].forEach((T, i) => { if (Number.isNaN(T)) return; const X = x(from + shot.ts[i]); if (on && X - px < .4 && i < shot.ts.length - 1) return; px = X; on ? c.lineTo(X, y(T)) : c.moveTo(X, y(T)); on = true; }); c.stroke(); } };
+  const f = m.fg.getContext('2d'); m.fg.width = m.bg.width; m.fg.height = m.bg.height; f.setTransform(m.dpr, 0, 0, m.dpr, 0, 0); f.beginPath(); f.rect(l, t, W - l - r, H - t - b); f.clip();
+  if (started) { c.globalAlpha = .22; for (const q of [c, f]) { line(q, 'Tp', HOTLINE, 2.4); line(q, 'Tm', INKY, 1.6); } c.globalAlpha = 1; }
+  c.font = `500 13px ${FONT}`; c.textBaseline = 'alphabetic'; c.textAlign = 'right';
+  const mark = (T, col, s, up) => { c.strokeStyle = col; c.lineWidth = 1.5; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(l, y(T)); c.lineTo(W, y(T)); c.stroke(); c.setLineDash([]); c.lineWidth = 4; c.strokeStyle = WELL; c.lineJoin = 'round'; c.strokeText(s, W - r - 6, y(T) + (up ? -5 : 14)); c.fillStyle = INKY; c.fillText(s, W - r - 6, y(T) + (up ? -5 : 14)); };
+  const above = lim === null || lim <= S.tEject; mark(S.tEject, INKY, `eject at ${S.tEject} °C`, above); if (lim !== null) mark(lim, LIMIT, `insert softens at ${lim} °C`, !above);
+  c.restore(); c.font = `400 13px ${FONT}`; c.fillStyle = '#5a5a5a'; c.textAlign = 'right'; c.textBaseline = 'middle'; for (let q = 50; q < hi; q += 50) if (H > 110 || q % 100 === 0) c.fillText(q, l - 7, y(q));
+  c.textBaseline = 'alphabetic'; c.textAlign = 'center'; const d = nice(R); for (let q = 0; q <= R; q += d) { const X = x(q); if (X < W - 16) c.fillText(q ? q : '0 s', clamp(X, l + 6, W), H - 6); }
+}
+function playhead(m) {
+  if (!m.view || !m.ax) return; const c = m.chx, t = Math.min(clock(m), m.ax.R), X = m.ax.x(t), w = at(m.view, clock(m)), cool = w.local < w.shot.tc, Tp = cool ? curve(w.shot, w.shot.Tp, w.local) : NaN, Tm = curve(w.shot, w.shot.Tm, w.local);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, m.chc.width, m.chc.height); c.drawImage(m.bg, 0, 0); const cut = Math.round(X * m.dpr); if (cut) c.drawImage(m.fg, 0, 0, cut, m.fg.height, 0, 0, cut, m.fg.height); c.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
+  c.fillStyle = INKY; c.fillRect(X - 1, 2, 2, m.ch - 22); c.beginPath(); c.moveTo(X - 6, 0); c.lineTo(X + 6, 0); c.lineTo(X, 8); c.fill();
+  for (const [T, col] of started ? [[Tp, HOTLINE], [Tm, INKY]] : []) if (T === T) { c.beginPath(); c.arc(X, m.ax.y(T), 4.5, 0, 7); c.fillStyle = col; c.fill(); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke(); }
+  const own = m.mode === 'same' ? '' : ` at ${times(speed() * RATE[m.mode])}`, done = w.n - 1 + (cool ? 0 : 1);
+  $('st' + m.id).innerHTML = !started ? 'Ready' : `<b>Part ${w.n}</b>${own}<br>${cool ? `cooling ${sec(w.local)} s` : `mold open ${sec(w.local - w.shot.tc)} s`}`;
+  $('nw' + m.id).innerHTML = `<span style="--c:${HOTLINE}">Plastic <b>${cool ? Tp.toFixed(0) + ' °C' : 'removed'}</b></span><span style="--c:${INKY}">Mold surface <b>${Tm === Tm ? Tm.toFixed(0) + ' °C' : ''}</b></span>`;
+  const key = done + S.shape; if (m.done !== key) { m.done = key; $('md' + m.id).innerHTML = `<b>Finished parts: ${done}</b>` + icon(S.shape, S.shape === 'bar' ? 4 : 3).repeat(Math.min(done, 40)); }
+  const el = $('ch' + m.id); el.setAttribute('aria-valuemax', Math.round(m.ax.R)); el.setAttribute('aria-valuenow', Math.round(t)); el.setAttribute('aria-valuetext', `${t.toFixed(0)} seconds`);
+}
+
+/* ---------- results in words and numbers ---------- */
+const sec = t => t < 100 ? t.toFixed(1) : t.toFixed(0);
+function results() {
+  const L = SIDES.map(s => M[s]); if (L.some(m => !m.view)) return;
+  $('play').disabled = false; if (!started) { for (const s of SIDES) $('fg' + s).innerHTML = ['Cooling time', 'Hottest mold surface', 'Parts per hour'].map(q => `<div><dt>${q}</dt><dd>–</dd></div>`).join(''); return; }
+  const same = S.matA === S.matB, name = m => same ? (m.id === 'A' ? 'The left insert' : 'the right insert') : INS[S['mat' + m.id]].name, z = L.map(m => m.view.shots[m.view.shots.length - 1]), t = z.map(q => q.tc);
+  let f, s = 'Same part, same water, same temperatures in both molds.';
+  if (z.some(q => q.stuck)) { const q = z.map((v, i) => v.stuck ? name(L[i]) : 0).filter(Boolean); f = q.length === 2 ? `Neither mold cools the part to ${S.tEject} °C` : `${q[0]} never cools the part to ${S.tEject} °C`; s = `The cooling water is at ${S.tWater} °C. Make it colder, or eject at a higher temperature.`; }
+  else { const i = t[0] > t[1] ? 0 : 1, r = t[i] / t[1 - i]; f = r < 1.05 ? 'Both inserts cool the part in about the same time' : `${/insert$/.test(name(L[i])) && !same ? 'The ' : ''}${name(L[i]).replace(/^t/, 'T')} needs ${r < 20 ? r.toFixed(1) : r.toFixed(0)}× the cooling time of ${name(L[1 - i]).replace(/^(The|Filled|Custom|Aluminium)/, q => q.toLowerCase()).replace(/^(ABS|custom) insert/, 'the $&')}`; s = `Once the molds are warm: ${sec(t[0])} s on the left, ${sec(t[1])} s on the right. ${s}`; }
+  if ($('finding').textContent !== f) $('finding').textContent = f; $('sub').textContent = s;
+  L.forEach((m, i) => { const q = z[i], a = m.view.shots[0], lim = S['lim' + m.id], bad = lim !== null && q.peak > lim;
+    $('fg' + m.id).innerHTML = `<div><dt>Cooling time</dt><dd>${q.stuck ? 'never' : sec(q.tc) + ' s'}<small>${q.stuck ? 'stays too hot' : `first shot ${sec(a.tc)} s`}</small></dd></div>
+      <div class="${bad ? 'bad' : ''}"><dt>Hottest mold surface</dt><dd>${q.peak.toFixed(0)} °C<small>${lim === null ? 'metal, does not soften' : bad ? `too hot, softens at ${lim}\u00a0°C` : `below its limit of ${lim}\u00a0°C`}</small></dd></div>
+      <div><dt>Parts per hour</dt><dd>${q.stuck ? 0 : Math.round(3600 / q.length)}<small>${q.stuck ? '' : `one every ${sec(q.length)} s`}</small></dd></div>`;
+    $('cv' + m.id).setAttribute('aria-label', `Temperature in the ${i ? 'right' : 'left'} mold, ${INS[S['mat' + m.id]].name}: cooling time ${sec(q.tc)} s, hottest mold surface ${q.peak.toFixed(0)} °C`); });
+}
+
+/* ---------- saved results ---------- */
+let log = []; const LOGKEY = 'mold-cooling-log';
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), HEAD = ['Part', 'Settings changed from the report', 'Left insert', 'Cooling time [s]', 'Hottest surface [°C]', 'Right insert', 'Cooling time [s]', 'Hottest surface [°C]', 'Ratio'];
+function paintLog() {
+  $('logT').hidden = $('copy').hidden = $('clear').hidden = !log.length; $('logNote').hidden = !!log.length;
+  $('logT').tBodies[0].innerHTML = log.map((r, i) => `<tr>${r.map((v, j) => `<td>${esc(v)}${j === 3 || j === 6 ? (v === 'never' ? '' : ' s') : j === 4 || j === 7 ? ' °C' : ''}</td>`).join('')}<td><button data-i="${i}" aria-label="Remove row ${i + 1}">×</button></td></tr>`).join('');
+  try { localStorage.setItem(LOGKEY, JSON.stringify(log)); } catch {}
+}
+function changes() {
+  const skip = /^(shape|mat|k[AB]|rho[AB]|cp[AB]|lim|shots|plastic|contact|perfect|layout)/, out = [];
+  if (S.plastic !== BASE.plastic) out.push(PLA[S.plastic].name);
+  for (const [id, r] of Object.entries(ROWS)) if (!skip.test(id) && S[id] !== BASE[id] && !(S.plastic !== 'custom' && /^(k|rho|cp)P$/.test(id))) out.push(`${id === 'wall' && S.shape === 'bar' ? 'Bar diameter' : r[1]} ${+(S[id] * factor(id)).toFixed(3)} ${r[2]}`);
+  for (const s of SIDES) if (S['mat' + s] === 'custom') out.push(`${s === 'A' ? 'Left' : 'Right'} insert k ${S['k' + s]} W/m·K`);
+  if (S.layout !== 'face') out.push('round water channels'); if (!S.perfect) out.push(`contact ${S.contact} W/m²K`); return out.join(', ') || 'none';
+}
+$('keep').addEventListener('click', () => {
+  if (SIDES.some(s => !M[s].view || !M[s].view.done || M[s].key !== JSON.stringify(params(s)))) return; const z = SIDES.map(s => M[s].view.shots.at(-1)), t = q => q.stuck ? 'never' : sec(q.tc), r = Math.max(z[0].tc, z[1].tc) / Math.min(z[0].tc, z[1].tc);
+  log.push([SHAPES[S.shape][0], changes(), INS[S.matA].name, t(z[0]), z[0].peak.toFixed(0), INS[S.matB].name, t(z[1]), z[1].peak.toFixed(0), Number.isFinite(r) ? `${r < 20 ? r.toFixed(1) : r.toFixed(0)}×` : '–']); paintLog();
+});
+$('logT').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { log.splice(+b.dataset.i, 1); paintLog(); } });
+$('clear').addEventListener('click', () => { log = []; paintLog(); });
+$('copy').addEventListener('click', async () => {
+  const rows = [HEAD, ...log], txt = rows.map(r => r.join('\t')).join('\n'), html = `<table>${rows.map((r, i) => `<tr>${r.map(v => i ? `<td>${esc(v)}</td>` : `<th>${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`; let ok = true;
+  try { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([txt], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]); } catch { try { await navigator.clipboard.writeText(txt); } catch { ok = false; } }
+  $('copy').textContent = ok ? 'Copied' : 'Copy was blocked'; setTimeout(() => { $('copy').textContent = 'Copy table'; }, 1800);
+});
+
+/* ---------- full screen and desktop app ---------- */
+if (document.fullscreenEnabled) { $('full').hidden = false; $('full').addEventListener('click', () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { $('full').hidden = true; }); }); }
+(async () => { try {
+  const desk = window.claude && window.claude.use && await window.claude.use('desktop'); if (!desk || desk.fs || !desk.install || await desk.install.state() !== 'available') return;
+  $('install').hidden = false; $('install').addEventListener('click', () => desk.install.request().catch(() => {}));
+} catch {} })();
+
+/* ---------- pointer: read a temperature, move in time ---------- */
+function hook(m) {
+  const pic = $('pic' + m.id), ch = $('ch' + m.id);
+  const read = e => { if (!m.view) return; const b = pic.getBoundingClientRect(), z = view(m), g = z.g; let x = (e.clientX - b.left - m.w / 2) / z.k + g.W / 2, y = (e.clientY - b.top - m.h / 2) / z.k + g.H / 2;
+    if (g.cut) { const n = Math.floor(x / g.W); x -= n * g.W; if (n % 2) x = g.W - x; } if (!z.cool) y = y < m.view.split ? Math.min(y + z.gap, m.view.split) : Math.max(y - z.gap, m.view.split);
+    probe = { x, y }; dirty = true; };
+  pic.addEventListener('pointermove', read); pic.addEventListener('pointerdown', read); pic.addEventListener('pointerleave', () => { probe = null; dirty = true; });
+  const seek = e => { const b = ch.getBoundingClientRect(); setClock(m, clamp((e.clientX - b.left - m.ax.l) / m.ax.w, 0, .9999) * m.ax.R); };
+  ch.addEventListener('pointerdown', e => { if (!m.ax) return; drag = m; ch.setPointerCapture(e.pointerId); seek(e); }); ch.addEventListener('pointermove', e => { if (drag === m) seek(e); });
+  for (const n of ['pointerup', 'pointercancel']) ch.addEventListener(n, () => { drag = null; });
+  ch.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d && m.ax) { e.preventDefault(); setClock(m, clamp(clock(m) + d * m.ax.R / 200, 0, m.ax.R * .9999)); } });
+}
+
+/* ---------- start ---------- */
+function resize() {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  for (const s of SIDES) { const m = M[s], a = $('pic' + s), b = $('ch' + s); m.dpr = dpr; m.w = a.clientWidth; m.h = a.clientHeight; m.cw = b.clientWidth; m.ch = b.clientHeight;
+    m.cv.width = m.w * dpr; m.cv.height = m.h * dpr; m.chc.width = m.cw * dpr; m.chc.height = m.ch * dpr; }
+  paintScale(); ui = dirty = true;
+}
+let last = 0;
+function frame(now) {
+  const dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
+  if (ui) { ui = false; results(); for (const s of SIDES) chart(M[s]); dirty = true; }
+  if (playing) { advance(dt); flow += dt * 26 * (S.hWater / 2000) ** .25; }
+  if (playing || dirty) { dirty = false; for (const s of SIDES) { draw(M[s]); playhead(M[s]); } }
+  requestAnimationFrame(frame);
+}
+function start(d) {
+  if (d && d.S) { for (const k in BASE) if (k in d.S) S[k] = d.S[k]; $('speed').value = d.speed; $('more').open = d.more; shared = d.shared; playing = d.playing; started = d.started; ended = d.ended; }
+  for (const s of SIDES) { const cv = $('cv' + s), chc = $('ch' + s).firstElementChild; M[s] = { id: s, cv, ctx: cv.getContext('2d'), chc, chx: chc.getContext('2d'), bg: document.createElement('canvas'), fg: document.createElement('canvas'), off: document.createElement('canvas'), offPart: document.createElement('canvas'), mode: d && d.clk ? d.clk[s] : 'same', t: 0, token: 0, key: '' }; $(M[s].mode + s).checked = true; }
+  for (const s of SIDES) { M[s].run = engine(M[s]); hook(M[s]); }
+  try { const q = JSON.parse(localStorage.getItem(LOGKEY)); if (Array.isArray(q)) log = q.filter(Array.isArray); } catch {}
+  paintLog(); paintPanel(); paintPlay(); paintSpeed(); resize(); solve();
+  const watch = new ResizeObserver(resize); for (const id of ['picA', 'chA']) watch.observe($(id));
+  if (document.fonts) document.fonts.ready.then(() => { ui = true; });
+  requestAnimationFrame(frame);
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ S, speed: $('speed').value, shared, playing, started, ended, more: $('more').open, clk: { A: M.A.mode, B: M.B.mode } }));
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
+</script>
+</body>
+</html>
