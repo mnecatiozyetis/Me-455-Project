@@ -18,6 +18,8 @@ A plastic insert conducts heat far worse than steel and softens at a much lower 
 - **P20 steel**, the conventional choice
 - **Digital ABS**, a 3D-printed polymer
 
+Also a seperate technical document is provided to explain in a detailed way even though it is not neccessary 
+
 ## Questions
 
 1. How much longer does the part have to cool in a printed insert?
